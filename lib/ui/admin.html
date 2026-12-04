@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F5F2EC">
+<title>Panel · Nelumbo Deco</title>
+<link rel="icon" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz@0,6..96;1,6..96&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/admin/assets/admin.css">
+</head>
+<body>
+<a class="skip" href="#view">Ir al contenido</a>
+<header class="top">
+  <a class="brand" href="#resumen" aria-label="Inicio del panel"><img src="/img/logo-h.png" alt="Nelumbo Deco"></a>
+  <nav class="side" aria-label="Secciones">
+    <a href="#resumen" data-nav="resumen"><i class="ic ic-chart" aria-hidden="true"></i><span>Resumen</span></a>
+    <a href="#pedidos" data-nav="pedidos"><i class="ic ic-bag" aria-hidden="true"></i><span>Pedidos</span></a>
+    <a href="#productos" data-nav="productos"><i class="ic ic-lamp" aria-hidden="true"></i><span>Productos</span></a>
+    <a href="#clientes" data-nav="clientes"><i class="ic ic-people" aria-hidden="true"></i><span>Clientes</span></a>
+    <a href="#ajustes" data-nav="ajustes"><i class="ic ic-gear" aria-hidden="true"></i><span>Ajustes</span></a>
+  </nav>
+  <div class="top-end"><a class="ghost-link" href="/" target="_blank" rel="noopener">Ver tienda ↗</a></div>
+</header>
+<main id="view" tabindex="-1" aria-live="polite"><p class="loading">Cargando…</p></main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<dialog id="dlg" aria-labelledby="dlgTitle">
+  <form method="dialog" id="dlgForm">
+    <h2 id="dlgTitle"></h2>
+    <div id="dlgBody"></div>
+    <p class="err" id="dlgErr" role="alert"></p>
+    <div class="dlg-actions"><button class="btn" value="cancel" type="button" id="dlgCancel">Cancelar</button><button class="btn solid" id="dlgOk" value="ok">Confirmar</button></div>
+  </form>
+</dialog>
+<script src="/admin/assets/admin.js" defer></script>
+</body>
+</html>

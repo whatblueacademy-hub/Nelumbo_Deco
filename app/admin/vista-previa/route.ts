@@ -1,0 +1,15 @@
+import { getAdmin } from "@/lib/server/auth";
+import { previewCatalog } from "@/lib/server/catalog";
+import { requestOrigin } from "@/lib/server/core";
+import { renderStore } from "@/lib/server/pages";
+
+export const dynamic = "force-dynamic";
+
+/** Tienda completa con los borradores aplicados. Solo para administración; no permite registrar pedidos. */
+export async function GET(req: Request) {
+  const admin = await getAdmin(req).catch(() => null);
+  if (!admin) return Response.redirect(new URL("/admin/ingresar", requestOrigin(req)), 303);
+  const raw = new URL(req.url).searchParams.get("p") || "";
+  const focus = /^[a-z0-9_-]{1,80}$/i.test(raw) ? raw : "";
+  return renderStore(await previewCatalog(focus || undefined), { preview: true, focus });
+}

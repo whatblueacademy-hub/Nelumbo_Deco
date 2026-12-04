@@ -1,6 +1,21 @@
-<!-- Copia HTML de Nelumbo Deco. Catálogo inicial del código; no incluye datos del servidor. Fuentes y librerías externas requieren Internet. Administración y registro de pedidos requieren backend. -->
 <!doctype html><html lang="es"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
 .product-price{font-size:1.25rem;color:var(--bronze)}.cart-foot{max-height:60vh;overflow:auto}.cart-foot input{width:100%;padding:9px;border:1px solid #c8bba6;background:transparent;margin:4px 0 10px}.cart-foot label{display:block;font-size:12px}.cart-foot .btn{margin-top:8px}.admin-link{font-size:12px;opacity:.65;display:block;text-align:center;padding:18px}
+.cart-step{flex:1;display:flex;flex-direction:column;min-height:0}.co{overflow-y:auto;padding:4px 24px calc(28px + env(safe-area-inset-bottom,0px));gap:18px;border-top:1px solid var(--line)}
+.co .btn{width:100%;min-height:52px}.co-kicker{margin:14px 0 0;color:var(--muted);font-size:.92rem}.co-back{align-self:center;padding:10px}
+.co-choice{border:0;padding:0;margin:0;display:flex;gap:10px}.co-choice legend{font-size:.6rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.co-choice label{flex:1;display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:999px;padding:13px 16px;font-size:.92rem;cursor:pointer}
+.co-choice label:has(input:checked){border-color:var(--ink);background:var(--ink);color:var(--ivory)}.co-choice input{accent-color:var(--bronze)}
+#coShip{display:grid;gap:18px}#coShip[hidden]{display:none}.co-check{display:flex;gap:10px;align-items:flex-start;font-size:.88rem;color:var(--muted)}.co-check input{margin-top:5px;accent-color:var(--bronze)}
+.co-note{margin:0;font-size:.82rem;line-height:1.5;color:var(--muted)}.co-err{margin:0;color:#9B2F2F;font-size:.9rem}.co-err:empty{display:none}
+.co-items{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.co-items li{display:flex;justify-content:space-between;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.co-items small{display:block;color:var(--muted);font-size:.8rem}.co-items b{font-weight:400;white-space:nowrap}
+.co-tot,.co-data{display:grid;grid-template-columns:1fr auto;margin:0;gap:6px 14px;font-size:.92rem}.co-tot dd,.co-data dd{margin:0;text-align:right}.co-tot .t{font-family:var(--f-display);font-size:1.35rem;padding-top:6px;border-top:1px solid var(--line)}
+.co-data{grid-template-columns:auto 1fr;padding-top:14px;border-top:1px solid var(--line)}.co-data dt{color:var(--muted);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;padding-top:3px}
+.co-num{font-family:var(--f-display);font-weight:400;font-size:3rem;line-height:1;margin:8px 0 0}.co-state{margin:0;color:var(--muted)}.co-next{margin:0;padding-left:20px;color:var(--muted);font-size:.92rem;display:grid;gap:6px}
+#stepDone>div{display:flex;flex-direction:column;gap:14px;padding-top:16px}.cart-foot .co-sum .co-tot{font-size:.88rem}
+.pd-paynote{margin:-2px 0 0;font-size:.8rem;color:var(--muted);line-height:1.5}
+.quick-more button+button{color:var(--bronze)}
+.nd-preview{position:fixed;left:0;right:0;bottom:0;z-index:99;background:#2E261F;color:#F5F2EC;font:400 13px/1.4 Jost,Arial,sans-serif;padding:12px 18px calc(12px + env(safe-area-inset-bottom,0px));display:flex;justify-content:space-between;gap:14px;align-items:center}.nd-preview a{color:#E6DDD0}
 </style></head><body>
 <title>Nelumbo Deco</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -137,7 +152,7 @@ a{color:inherit}
 
 /* HERO */
 .hero{position:relative;min-height:100svh;background:var(--night);color:var(--on-night);overflow:hidden;isolation:isolate}
-.hero-weave{position:absolute;inset:0;z-index:0;background:url(assets/img/runa-trama.jpg) center/420px repeat;opacity:.0;filter:grayscale(.3) brightness(.8);-webkit-mask-image:radial-gradient(260px circle at var(--mx,-999px) var(--my,-999px),#000 0,transparent 70%);mask-image:radial-gradient(260px circle at var(--mx,-999px) var(--my,-999px),#000 0,transparent 70%);transition:opacity .8s}
+.hero-weave{position:absolute;inset:0;z-index:0;background:url(/img/detalle-trama.jpg) center/420px repeat;opacity:.0;filter:grayscale(.3) brightness(.8);-webkit-mask-image:radial-gradient(260px circle at var(--mx,-999px) var(--my,-999px),#000 0,transparent 70%);mask-image:radial-gradient(260px circle at var(--mx,-999px) var(--my,-999px),#000 0,transparent 70%);transition:opacity .8s}
 .hero:hover .hero-weave{opacity:.16}
 .hero-media{position:absolute;top:0;right:0;bottom:0;width:47vw;z-index:1;overflow:hidden}
 .hero-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 38%;transform-origin:50% 38%}
@@ -428,7 +443,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 .chat{grid-column:6/13;background:var(--paper);border:1px solid var(--line);border-radius:4px;display:flex;flex-direction:column;min-height:600px;box-shadow:0 40px 80px -50px rgba(46,38,31,.35)}
 .chat-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 22px;border-bottom:1px solid var(--line)}
 .chat-id{display:flex;align-items:center;gap:12px}
-.chat-id .av{width:38px;height:38px;border-radius:50%;background:var(--night) url(assets/img/rinna-cut.webp) center 60%/70% no-repeat;box-shadow:inset 0 0 0 1px var(--line)}
+.chat-id .av{width:38px;height:38px;border-radius:50%;background:var(--night) url(/img/cut-rinna.webp) center 60%/70% no-repeat;box-shadow:inset 0 0 0 1px var(--line)}
 .chat-id b{display:block;font-family:var(--f-display);font-weight:400;font-size:1.15rem;line-height:1}
 .chat-id small{font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
 .chat-id small i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#7C9A6E;margin-right:6px;vertical-align:middle}
@@ -649,7 +664,7 @@ form.pf{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px}
 </style>
 <header class="hdr" id="hdr">
   <div class="wrap">
-    <a class="mark" href="#inicio" data-scroll aria-label="Nelumbo Deco, inicio"><img src="assets/img/logo-nelumbo.png" alt="Nelumbo Deco"></a>
+    <a class="mark" href="#inicio" data-scroll aria-label="Nelumbo Deco, inicio"><img src="/img/logo-h.png" alt="Nelumbo Deco"></a>
     <nav class="nav" aria-label="Principal">
       <a href="#comprar" data-scroll>Colección</a>
       <a href="#showroom" data-scroll>Showroom 3D</a>
@@ -664,7 +679,7 @@ form.pf{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px}
 </header>
 
 <div class="menu" id="menu" aria-hidden="true">
-  <div class="wrap menu-top"><span class="mark"><img src="assets/img/logo-nelumbo.png" alt="Nelumbo Deco"></span><button class="link" id="menuClose">Cerrar</button></div>
+  <div class="wrap menu-top"><span class="mark"><img src="/img/logo-h.png" alt="Nelumbo Deco"></span><button class="link" id="menuClose">Cerrar</button></div>
   <ol class="wrap">
     <li><a href="#comprar" data-scroll>Colección<span class="mono">01</span></a></li>
     <li><a href="#showroom" data-scroll>Showroom 3D<span class="mono">02</span></a></li>
@@ -682,7 +697,7 @@ form.pf{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px}
 <section class="hero night" id="inicio">
   <div class="hero-weave" aria-hidden="true"></div>
   <div class="hero-media">
-    <img id="heroImg" src="assets/img/rinna-ambiente.jpg" alt="Lámpara colgante RINNA encendida sobre una mesa de comedor en un living cálido" fetchpriority="high">
+    <img id="heroImg" src="/img/rinna-living.jpg" alt="Lámpara colgante RINNA encendida sobre una mesa de comedor en un living cálido" fetchpriority="high">
     <div class="hero-glow" id="heroGlow"></div>
     <div class="hero-dim" id="heroDim"></div>
   </div>
@@ -746,7 +761,7 @@ form.pf{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px}
       </div>
       <!-- product panels injected -->
     </div>
-    <div class="coll-prog" aria-hidden="true"><span id="collNow">01</span><div class="rail"><i id="collRail"></i></div><span>07</span></div>
+    <div class="coll-prog" aria-hidden="true"><span id="collNow">01</span><div class="rail"><i id="collRail"></i></div><span id="collTotal">07</span></div>
   </div>
 </section>
 
@@ -761,7 +776,7 @@ form.pf{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px}
   </div>
   <div class="sr-bot wrap">
     <div class="sr-info" id="srInfo">
-      <div class="sr-num"><span id="srIdx">01</span><i><b id="srBar"></b></i><span>07</span></div>
+      <div class="sr-num"><span id="srIdx">01</span><i><b id="srBar"></b></i><span id="srTotal">07</span></div>
       <div class="sr-name" id="srName">RINNA</div>
       <div class="sr-cat" id="srCat">Lámpara colgante</div>
       <p class="sr-desc" id="srDesc"></p>
@@ -795,7 +810,7 @@ form.pf{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px}
         <h2 class="display">La luz no ocupa espacio. <em>Lo transforma.</em></h2>
         <p class="lede">Una sola pieza alcanza para cambiar cómo se siente un cuarto: la altura del techo, el color de las paredes, la calma.</p>
       </div>
-      <div class="chap-frame"><img style="object-position:50% 22%" src="assets/img/danna-ambiente.jpg" alt="Lámpara Danna instalada en un dormitorio de tonos grises" loading="lazy"></div>
+      <div class="chap-frame"><img style="object-position:50% 22%" src="/img/danna-dormitorio.jpg" alt="Lámpara Danna instalada en un dormitorio de tonos grises" loading="lazy"></div>
     </div>
     <div class="chap" data-chap="1">
       <div class="chap-txt">
@@ -805,10 +820,10 @@ form.pf{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px}
       </div>
       <div class="chap-frame">
         <div class="mosaic">
-          <figure><img src="assets/img/runa-trama.jpg" alt="Nudos de la pantalla tejida del velador RUNA" loading="lazy"><figcaption>RUNA · trama</figcaption></figure>
-          <figure><img src="assets/img/danna-tejido.jpg" alt="Tejido de la lámpara Danna encendida" loading="lazy"><figcaption>Danna · tejido</figcaption></figure>
-          <figure><img src="assets/img/nelumbo-sello.jpg" alt="Etiqueta Nelumbo Deco y portalámparas dorado del velador RUNA negro" loading="lazy"><figcaption>El sello</figcaption></figure>
-          <figure><img src="assets/img/rinna-lineas.jpg" alt="Líneas horizontales de la lámpara RINNA encendida" loading="lazy"><figcaption>RINNA · luz difusa</figcaption></figure>
+          <figure><img src="/img/detalle-trama.jpg" alt="Nudos de la pantalla tejida del velador RUNA" loading="lazy"><figcaption>RUNA · trama</figcaption></figure>
+          <figure><img src="/img/detalle-danna.jpg" alt="Tejido de la lámpara Danna encendida" loading="lazy"><figcaption>Danna · tejido</figcaption></figure>
+          <figure><img src="/img/detalle-sello.jpg" alt="Etiqueta Nelumbo Deco y portalámparas dorado del velador RUNA negro" loading="lazy"><figcaption>El sello</figcaption></figure>
+          <figure><img src="/img/detalle-rinna.jpg" alt="Líneas horizontales de la lámpara RINNA encendida" loading="lazy"><figcaption>RINNA · luz difusa</figcaption></figure>
         </div>
       </div>
     </div>
@@ -819,7 +834,7 @@ form.pf{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px}
         <p class="lede">Subí una foto de tu ambiente y ubicá cualquier pieza de la colección para ver cómo quedaría.</p>
         <div class="ctas"><a class="btn btn-solid" href="#studio" data-scroll><span class="l">Descubrí cómo queda en tu casa</span><span class="ar">→</span></a></div>
       </div>
-      <div class="chap-frame"><img style="object-position:50% 26%" src="assets/img/rinna-principal.jpg" alt="Lámpara RINNA encendida sobre un sillón en un rincón de living" loading="lazy"></div>
+      <div class="chap-frame"><img style="object-position:50% 26%" src="/img/rinna.jpg" alt="Lámpara RINNA encendida sobre un sillón en un rincón de living" loading="lazy"></div>
     </div>
     <div class="art-rail" aria-hidden="true"><span class="on">I<i><b></b></i></span><span>II<i><b></b></i></span><span>III<i><b></b></i></span></div>
   </div>
@@ -829,8 +844,8 @@ form.pf{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px}
 <section class="mood wrap" id="luz" data-hdr="light">
   <div class="mood-grid">
     <div class="mood-stage" id="moodStage">
-      <img class="base" id="moodBase" src="assets/img/rinna-ambiente.jpg" alt="Living con la lámpara RINNA; la escena cambia con la temperatura e intensidad elegidas" loading="lazy">
-      <img class="lit" id="moodLit" src="assets/img/rinna-ambiente.jpg" alt="" loading="lazy">
+      <img class="base" id="moodBase" src="/img/rinna-living.jpg" alt="Living con la lámpara RINNA; la escena cambia con la temperatura e intensidad elegidas" loading="lazy">
+      <img class="lit" id="moodLit" src="/img/rinna-living.jpg" alt="" loading="lazy">
       <div class="mood-tint" id="moodTint"></div>
       <div class="mood-glow" id="moodGlow"></div>
       <div class="mood-k" id="moodK">2700 K<small>Intensidad 80%</small></div>
@@ -964,7 +979,7 @@ form.pf{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px}
 <section class="pros" id="profesionales" data-hdr="light">
   <div class="wrap">
     <div class="pros-grid">
-      <div class="big-ph"><img id="prosImg" src="assets/img/danna-ambiente.jpg" alt="Lámpara Danna en un dormitorio terminado" loading="lazy"></div>
+      <div class="big-ph"><img id="prosImg" src="/img/danna-dormitorio.jpg" alt="Lámpara Danna en un dormitorio terminado" loading="lazy"></div>
       <div class="card">
         <span class="eyebrow" style="color:var(--bronze)">Arquitectos e interioristas</span>
         <h2 class="display">Diseñamos espacios extraordinarios, <em>juntos.</em></h2>
@@ -997,9 +1012,9 @@ form.pf{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px}
       <div><h4>Taller</h4><p>Consultá dirección y horarios por WhatsApp.</p><p>Envíos y plazos a confirmar según tu localidad.</p></div>
     </div>
   </div>
-  <div class="foot-word wrap" id="footWord" aria-hidden="true"><img src="assets/img/logo-nelumbo.png" alt=""></div>
-  <div class="foot-base wrap"><span>© Nelumbo Deco</span><span>Fotografías de producto: Nelumbo Deco</span></div>
-<a class="rushy-credit" href="https://api.whatsapp.com/send?phone=5491135618554&amp;text=Hola%2C%20vi%20la%20web%20de%20Nelumbo%20Deco%20y%20quiero%20una%20para%20mi%20negocio." target="_top" rel="noopener" aria-label="Web desarrollada por Rushy AI. Pedí tu web por WhatsApp"><img src="assets/img/logo-rushy-ai.png" alt="Logo Rushy AI" width="44" height="44" loading="lazy"><div><span>Web desarrollada por <strong>Rushy AI</strong></span><span class="rushy-cta">Quiero una web para mi negocio ↗</span></div></a>
+  <div class="foot-word wrap" id="footWord" aria-hidden="true"><img src="/img/logo-h.png" alt=""></div>
+  <div class="foot-base wrap"><span>© Nelumbo Deco</span><span>Fotografías de producto: Nelumbo Deco · <a href="/privacidad">Privacidad</a></span></div>
+<a class="rushy-credit" href="https://api.whatsapp.com/send?phone=5491135618554&amp;text=Hola%2C%20vi%20la%20web%20de%20Nelumbo%20Deco%20y%20quiero%20una%20para%20mi%20negocio." target="_top" rel="noopener" aria-label="Web desarrollada por Rushy AI. Pedí tu web por WhatsApp"><img src="/img/rushy-ai-logo.png" alt="Logo Rushy AI" width="44" height="44" loading="lazy"><div><span>Web desarrollada por <strong>Rushy AI</strong></span><span class="rushy-cta">Quiero una web para mi negocio ↗</span></div></a>
 </footer>
 
 <a class="wa" id="waFloat" href="https://api.whatsapp.com/send?phone=5491159826889&text=Hola%20Nelumbo%2C%20quiero%20hacer%20una%20consulta." target="_top" rel="noopener" aria-label="Consultar por WhatsApp">
@@ -1019,7 +1034,7 @@ form.pf{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px}
       <div id="pdVarWrap"><span class="eyebrow" style="font-size:.58rem;color:var(--muted)">Variante</span><div class="swatches" id="pdVars" style="margin:12px 0 0"></div></div>
       <dl class="spec" id="pdSpec"></dl>
       <div class="acts">
-        <a class="btn btn-solid" id="pdShop" href="https://www.nelumbodeco.com.ar" target="_top" rel="noopener" hidden>Comprar online ↗</a>
+        <a class="btn btn-solid" id="pdShop" href="#" rel="noopener" hidden>Comprar</a><p class="pd-paynote" id="pdPayNote" hidden></p>
         <button class="btn btn-ghost" id="pdAdd"><span class="l">Agregar a mi selección</span><span class="ar">→</span></button>
         <div class="row"><button class="btn btn-ghost" id="pdTry"><span class="l">Ver en mi casa</span></button><a class="btn btn-ghost" id="pdWa" href="https://api.whatsapp.com/send?phone=5491159826889&amp;text=Hola%20Nelumbo%2C%20quiero%20hacer%20una%20consulta." target="_top" rel="noopener"><span class="l">Consultar por WhatsApp</span></a></div>
       </div>
@@ -1031,15 +1046,46 @@ form.pf{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px}
 <!-- Cart -->
 <div class="ov" id="cartOv" aria-hidden="true">
   <div class="ov-bg" data-close></div>
-  <aside class="cart" role="dialog" aria-modal="true" aria-label="Mi selección">
-    <div class="cart-head"><b>Mi selección</b><button class="link" data-close>Cerrar</button></div>
-    <div class="cart-list" id="cartList"></div>
-    <div class="cart-foot"><strong id="cartTotal"></strong><small>Confirmamos stock, fabricación, envío y pago por WhatsApp.</small>
-      <a class="btn btn-solid" id="cartWa" href="https://api.whatsapp.com/send?phone=5491159826889" target="_top" rel="noopener">Enviar selección por WhatsApp →</a>
-      <small>Tu selección se prepara como mensaje. No necesitás crear una cuenta ni completar datos para consultar.</small>
-      <details hidden><summary>Guardar una solicitud en la web (opcional)</summary><form id="orderForm"><label>Tu nombre<input name="name" required maxlength="100" autocomplete="name"></label><label>WhatsApp o email<input name="contact" required maxlength="150" autocomplete="email"></label><label>Localidad / entrega<input name="delivery" required maxlength="200"></label><button id="orderSubmit" class="btn btn-solid" type="submit">Registrar pedido</button><p id="orderStatus" role="status"></p></form></details>
-      <a class="link" href="https://www.nelumbodeco.com.ar/productos" target="_top" rel="noopener">Ver tienda de Nelumbo ↗</a>
+  <aside class="cart" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+    <div class="cart-head"><b id="cartTitle">Mi selección</b><button class="link" data-close>Cerrar</button></div>
+    <div class="cart-step" id="stepCart">
+      <div class="cart-list" id="cartList"></div>
+      <div class="cart-foot">
+        <div class="co-sum" id="cartSum"></div>
+        <button class="btn btn-solid" id="toCheckout" type="button"><span class="l">Continuar con mi pedido</span><span class="ar">→</span></button>
+        <a class="btn btn-ghost" id="cartWa" href="https://api.whatsapp.com/send?phone=5491159826889" target="_top" rel="noopener">Consultar esta selección por WhatsApp</a>
+        <small>Registrar el pedido no implica un pago. Confirmamos disponibilidad, envío y forma de pago por WhatsApp antes de cobrar.</small>
+      </div>
     </div>
+    <form class="cart-step co" id="stepForm" novalidate hidden>
+      <p class="co-kicker" id="coKicker"></p>
+      <div class="field"><label for="coName">Nombre y apellido</label><input id="coName" name="name" autocomplete="name" maxlength="100" required></div>
+      <div class="field"><label for="coPhone">WhatsApp o teléfono</label><input id="coPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="40" placeholder="11 5555-5555" required></div>
+      <div class="field"><label for="coEmail">Email (opcional)</label><input id="coEmail" name="email" type="email" inputmode="email" autocomplete="email" maxlength="160"></div>
+      <fieldset class="co-choice"><legend>Entrega</legend>
+        <label><input type="radio" name="delivery" value="retiro" checked> Retiro</label>
+        <label><input type="radio" name="delivery" value="envio"> Envío</label>
+      </fieldset>
+      <div id="coShip" hidden>
+        <div class="field"><label for="coAddress">Dirección</label><input id="coAddress" name="address" autocomplete="street-address" maxlength="200"></div>
+        <div class="field"><label for="coCity">Localidad</label><input id="coCity" name="city" autocomplete="address-level2" maxlength="100"></div>
+        <p class="co-note">El costo de envío se confirma según tu localidad.</p>
+      </div>
+      <div class="field"><label for="coNotes">Notas (opcional)</label><textarea id="coNotes" name="notes" rows="2" maxlength="600"></textarea></div>
+      <label class="co-check"><input type="checkbox" name="marketing" id="coMarketing"> Quiero recibir novedades de Nelumbo (opcional)</label>
+      <p class="co-note">Usamos tus datos solo para gestionar este pedido. <a href="/privacidad" target="_blank" rel="noopener">Aviso de privacidad</a>.</p>
+      <p class="co-err" id="coErr" role="alert"></p>
+      <button class="btn btn-solid" type="submit"><span class="l">Revisar pedido</span><span class="ar">→</span></button>
+      <button class="link co-back" type="button" data-step="back">Volver</button>
+    </form>
+    <div class="cart-step co" id="stepReview" hidden>
+      <p class="co-kicker">Revisá tu pedido antes de confirmarlo</p>
+      <div id="coReview"></div>
+      <p class="co-err" id="coErr2" role="alert"></p>
+      <button class="btn btn-solid" id="coConfirm" type="button"><span class="l">Confirmar pedido</span><span class="ar">→</span></button>
+      <button class="link co-back" type="button" data-step="form">Editar mis datos</button>
+    </div>
+    <div class="cart-step co" id="stepDone" hidden><div id="coDone"></div></div>
   </aside>
 </div>
 
@@ -1070,13 +1116,15 @@ form.pf{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px}
 <script>
 (() => {
 "use strict";
-const WA="5491159826889", STORE="https://www.nelumbodeco.com.ar";
+const ND=__ND_CONFIG__;
+const WA=ND.wa||"5491159826889", STORE=location.origin;
 const AI_RENDER_ENDPOINT=""; // Next.js /api/visualize — vacío = pendiente de activación
 
 /* Catálogo real (nelumbodeco.com.ar) */
-const P=[{"id": "rinna", "name": "RINNA", "cat": "colgante", "catLabel": "Lámpara colgante", "type": "pendant", "desc": "Una esfera achatada de líneas horizontales que difumina la luz hacia todo el ambiente.", "photos": ["assets/img/rinna-principal.jpg", "assets/img/rinna-ambiente.jpg"], "variants": [{"name": "Como en la foto", "cut": "assets/img/rinna-cut.webp", "photo": "assets/img/rinna-principal.jpg"}], "bulb": [0.5, 0.74], "h": 0.36, "line": "handmade", "availability": "consult", "largeModel": false, "shopUrl": "https://www.nelumbodeco.com.ar/lamparas-colgantes/rinna", "onlineEnabled": false, "price": null, "active": true}, {"id": "danna", "name": "Danna", "cat": "colgante", "catLabel": "Lámpara colgante", "type": "pendant", "desc": "Pétalos tejidos que se abren alrededor de la luz y dibujan su trama sobre el techo.", "photos": ["assets/img/danna-principal.jpg", "assets/img/danna-ambiente.jpg"], "variants": [{"name": "Beige", "cut": "assets/img/danna-cut.webp", "photo": "assets/img/danna-principal.jpg"}], "bulb": [0.5, 0.55], "h": 0.34, "addCable": true, "cable": 12, "line": "handmade", "availability": "consult", "largeModel": false, "shopUrl": "", "onlineEnabled": false, "price": null, "active": true}, {"id": "runa", "name": "Velador RUNA", "short": "RUNA", "cat": "velador", "catLabel": "Velador", "type": "table", "desc": "Base trípode de madera, portalámparas dorado y pantalla tejida. Para mesa de luz, aparador o escritorio.", "photos": ["assets/img/runa-natural.jpg", "assets/img/runa-negro.jpg", "assets/img/runa-trama-abierta.jpg"], "variants": [{"name": "Natural", "cut": "assets/img/runa-natural-cut.webp", "photo": "assets/img/runa-natural.jpg"}, {"name": "Negro", "cut": "assets/img/runa-negro-cut.webp", "photo": "assets/img/runa-negro.jpg"}, {"name": "Trama abierta", "cut": "assets/img/runa-trama-abierta-cut.webp", "photo": "assets/img/runa-trama-abierta.jpg"}], "bulb": [0.5, 0.27], "h": 0.24, "line": "handmade", "availability": "consult", "largeModel": false, "shopUrl": "https://www.nelumbodeco.com.ar/veladores/velador-runa", "onlineEnabled": false, "price": null, "active": true}, {"id": "undha", "name": "UNDHA", "cat": "colgante", "catLabel": "Lámpara colgante", "type": "pendant", "desc": "Dos tambores tejidos, uno dentro del otro: la luz pasa en capas.", "photos": ["assets/img/undha-principal.jpg"], "variants": [{"name": "Como en la foto", "cut": "assets/img/undha-cut.webp", "photo": "assets/img/undha-principal.jpg"}], "bulb": [0.5, 0.6], "h": 0.3, "addCable": true, "cable": 8, "line": "handmade", "availability": "consult", "largeModel": false, "shopUrl": "", "onlineEnabled": false, "price": null, "active": true}, {"id": "widya", "name": "WIDYA", "cat": "colgante", "catLabel": "Lámpara colgante", "type": "pendant", "desc": "Una banda tejida que se pliega sobre sí misma y deja escapar la luz por el borde.", "photos": ["assets/img/widya-principal.jpg"], "variants": [{"name": "Como en la foto", "cut": "assets/img/widya-cut.webp", "photo": "assets/img/widya-principal.jpg"}], "bulb": [0.5, 0.62], "h": 0.3, "line": "handmade", "availability": "consult", "largeModel": false, "shopUrl": "", "onlineEnabled": false, "price": null, "active": true}, {"id": "plegora", "name": "Lámpara 3D PLEGORA", "short": "PLEGORA", "cat": "colgante", "catLabel": "Lámpara colgante", "type": "pendant", "desc": "Pliegues geométricos que cambian con cada punto de vista.", "photos": ["assets/img/plegora-principal.jpg"], "variants": [{"name": "Como en la foto", "cut": "assets/img/plegora-cut.webp", "photo": "assets/img/plegora-principal.jpg"}], "bulb": [0.5, 0.65], "h": 0.32, "line": "3d", "availability": "consult", "largeModel": false, "shopUrl": "https://www.nelumbodeco.com.ar/lamparas-colgantes/lampara-3d-plegora", "onlineEnabled": false, "price": null, "active": true}, {"id": "bali", "name": "Lámpara BALI", "short": "BALI", "cat": "colgante", "catLabel": "Lámpara colgante", "type": "pendant", "desc": "Un cono alto y esbelto de hilos verticales que cae como una cortina de luz.", "photos": ["assets/img/bali-principal.jpg"], "variants": [{"name": "Como en la foto", "cut": "assets/img/bali-cut.webp", "photo": "assets/img/bali-principal.jpg"}], "bulb": [0.5, 0.55], "h": 0.38, "line": "handmade", "availability": "consult", "largeModel": false, "shopUrl": "", "onlineEnabled": false, "price": null, "active": true}];if(!P.length){document.querySelectorAll("#studio,#showroom,#concierge").forEach(el=>el.hidden=true);document.querySelector("#hTrack").innerHTML="<p style=\"padding:60px\">La colección se está renovando. Consultanos por WhatsApp.</p>";document.querySelector("#cartBtn").onclick=()=>{window.location.href="https://api.whatsapp.com/send?phone=5491159826889"};return;}
+const P=__CATALOG__;if(!P.length){document.querySelectorAll("#studio,#showroom,#concierge").forEach(el=>el.hidden=true);document.querySelector("#hTrack").innerHTML="<p style=\"padding:60px\">La colección se está renovando. Consultanos por WhatsApp.</p>";document.querySelector("#cartBtn").onclick=()=>{window.location.href="https://api.whatsapp.com/send?phone=5491159826889"};return;}
 const money=n=>new Intl.NumberFormat("es-AR",{style:"currency",currency:"ARS",maximumFractionDigits:2}).format(n);
-const priceText=p=>p.price==null?"Precio a consultar":money(p.price);
+const vPrice=(p,v)=>{const x=p.variants[v];return x&&x.price!==undefined?x.price:p.price};
+function priceText(p,v){if(v!=null){const x=vPrice(p,v);return x==null?"Consultar precio":money(x)}const ps=p.variants.map((_,i)=>vPrice(p,i));if(ps.some(x=>x==null))return p.price==null?"Consultar precio":money(p.price);const mn=Math.min(...ps);return ps.every(x=>x===mn)?money(mn):"Desde "+money(mn)}
 const byId=id=>P.find(p=>p.id===id), sn=p=>p.short||p.name, hasVar=p=>p.variants.length>1;
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches, fine=matchMedia("(pointer:fine)").matches;
@@ -1085,15 +1133,26 @@ const anim=G&&!reduce;
 if(anim)document.documentElement.classList.add("anim");
 const waLink=t=>`https://api.whatsapp.com/send?phone=${WA}&text=${encodeURIComponent(t)}`;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const shopUrl=p=>{try{const u=new URL(p.shopUrl);return u.protocol==="https:"&&["nelumbodeco.com.ar","www.nelumbodeco.com.ar"].includes(u.hostname)&&!u.username&&!u.password?u.href:""}catch{return ""}};
-const canBuy=p=>p.onlineEnabled===true&&p.price!=null&&!!shopUrl(p);
-function leadTime(p){if(p.largeModel)return "Modelo de 50 a 80 cm: se realiza a pedido. Consultá el plazo.";if(p.availability==="in_stock")return "Stock disponible. Coordiná la entrega.";if(p.line==="3d")return "Sin stock inmediato: 7 a 10 días, según el producto. Consultá disponibilidad.";if(p.line==="handmade")return "Tejido manual: unos 10 días, según la demanda. Consultá si hay stock.";return "Consultá disponibilidad y tiempo de fabricación.";}
+const payOf=p=>p.pay&&/^https:\/\//.test(p.pay.url)?p.pay:null;
+const isML=p=>payOf(p)&&payOf(p).kind==="mercadolibre";
+const isMP=p=>payOf(p)&&payOf(p).kind==="mercadopago"&&p.price!=null;
+function leadTime(p){const lt=p.leadTime?` Fabricación estimada: ${p.leadTime}.`:"";
+ if(p.largeModel)return "Modelo de 50 a 80 cm: se realiza a pedido."+(lt||" Consultá el plazo.");
+ if(p.availability==="available")return "Disponible."+(lt||" Coordiná la entrega.");
+ if(p.availability==="out_of_stock")return "Sin stock por el momento."+(lt||" Consultá cuándo vuelve a estar disponible.");
+ if(lt)return "A pedido."+lt;
+ if(p.line==="3d")return "Sin stock inmediato: 7 a 10 días, según el producto. Consultá disponibilidad.";
+ if(p.line==="handmade")return "Tejido manual: unos 10 días, según la demanda. Consultá si hay stock.";
+ return "A pedido. Consultá el tiempo de fabricación.";}
+function buyButtons(p,cls){let h="";if(isML(p))h+=`<a class="btn btn-solid ${cls||""}" href="${esc(payOf(p).url)}" target="_blank" rel="noopener" data-ml="${esc(p.id)}">Comprar en Mercado Libre ↗</a>`;if(isMP(p))h+=`<button class="btn btn-solid ${cls||""}" data-buy="${esc(p.id)}">Pagar con Mercado Pago</button>`;return h}
 function productMessage(p){return `Hola Nelumbo, me interesa ${p.name}. Quiero confirmar precio, medidas, stock y entrega. ${leadTime(p)}`;}
 function renderQuick(filter="all"){
  const items=P.filter(p=>filter==="all"||p.line===filter);
- $("#quickGrid").innerHTML=items.map(p=>`<article class="quick-card"><button class="quick-photo" data-open="${esc(p.id)}" aria-label="Ver detalles de ${esc(p.name)}"><img src="${esc(p.variants[0].cut)}" alt="${esc(p.name)}" loading="lazy"><span class="quick-tag">${p.line==="3d"?"Línea 3D":p.line==="handmade"?"Tejido manual":esc(p.catLabel)}</span></button><h3><button data-open="${esc(p.id)}">${esc(p.name)}</button></h3><p class="quick-price">${priceText(p)}</p><p class="quick-time">${esc(leadTime(p))}</p><div class="quick-actions">${canBuy(p)?`<a class="btn btn-solid" href="${esc(shopUrl(p))}" target="_top" rel="noopener">Comprar online ↗</a>`:""}<a class="btn ${canBuy(p)?"btn-ghost":"btn-solid"}" href="${waLink(productMessage(p))}" target="_top" rel="noopener">Consultar por WhatsApp →</a></div><div class="quick-more"><button data-open="${esc(p.id)}">Ver detalles y variantes</button>${shopUrl(p)?`<a href="${esc(shopUrl(p))}" target="_top" rel="noopener">Ver en tienda ↗</a>`:""}</div></article>`).join("")||"<p>No hay piezas en esta línea por el momento.</p>";
+ $("#quickGrid").innerHTML=items.map(p=>`<article class="quick-card"><button class="quick-photo" data-open="${esc(p.id)}" aria-label="Ver detalles de ${esc(p.name)}"><img src="${esc(p.variants[0].cut)}" alt="${esc(p.name)}" loading="lazy"><span class="quick-tag">${p.line==="3d"?"Línea 3D":p.line==="handmade"?"Tejido manual":esc(p.catLabel)}</span></button><h3><button data-open="${esc(p.id)}">${esc(p.name)}</button></h3><p class="quick-price">${priceText(p)}</p><p class="quick-time">${esc(leadTime(p))}</p><div class="quick-actions">${buyButtons(p)}<a class="btn ${payOf(p)?"btn-ghost":"btn-solid"}" href="${waLink(productMessage(p))}" target="_top" rel="noopener">Consultar por WhatsApp →</a></div><div class="quick-more"><button data-open="${esc(p.id)}">Ver detalles y variantes</button><button data-add="${esc(p.id)}">Agregar a mi selección</button></div></article>`).join("")||"<p>No hay piezas en esta línea por el momento.</p>";
  $("#quickCount").textContent=`${items.length} piezas en la colección`;
 }
+$("#collTotal").textContent=$("#srTotal").textContent=String(P.length).padStart(2,"0");
+if(ND.focus&&byId(ND.focus))setTimeout(()=>openProduct(ND.focus),1400);
 renderQuick();$$("[data-line]").forEach(b=>b.onclick=()=>{$$("[data-line]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));renderQuick(b.dataset.line);if(G)requestAnimationFrame(()=>ScrollTrigger.refresh())});
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 function track(ev,data={}){try{(window.dataLayer=window.dataLayer||[]).push({event:ev,...data});if(window.fbq)window.fbq("trackCustom",ev,data)}catch(e){}}
@@ -1183,8 +1242,8 @@ const panelHTML=P.map((p,i)=>`
      <img class="obj ${p.type==="pendant"?"pendant":""}" src="${p.variants[0].cut}" alt="${esc(p.name)}, fotografía original sin fondo" loading="lazy" decoding="async">
    </div>
    <div class="panel-txt">
-     <div><span class="eyebrow cat">${p.catLabel}</span><h3>${esc(sn(p))}</h3><p>${esc(p.desc)}</p><p class="product-price">${priceText(p)}</p>
-       ${hasVar(p)?`<div class="swatches">${p.variants.map((v,k)=>`<button class="sw" data-sw="${p.id}" data-v="${k}" aria-pressed="${k===0}">${v.name}</button>`).join("")}</div>`:""}
+     <div><span class="eyebrow cat">${esc(p.catLabel)}</span><h3>${esc(sn(p))}</h3><p>${esc(p.desc)}</p><p class="product-price">${priceText(p)}</p>
+       ${hasVar(p)?`<div class="swatches">${p.variants.map((v,k)=>`<button class="sw" data-sw="${p.id}" data-v="${k}" aria-pressed="${k===0}">${esc(v.name)}</button>`).join("")}</div>`:""}
        <div class="ctas"><button class="btn btn-solid" data-open="${p.id}"><span class="l">Explorar pieza</span><span class="ar">→</span></button><button class="btn btn-ghost" data-try="${p.id}"><span class="l">Ver en mi casa</span></button></div>
      </div>
      <button class="ctx" data-open="${p.id}" data-c="Ver"><img src="${p.photos[p.photos.length>1?1:0]}" alt="" loading="lazy"><span>En contexto<b>${p.photos.length>1?"Instalada en un ambiente":"Fotografía de la pieza encendida"}</b></span></button>
@@ -1199,7 +1258,7 @@ if(anim){ScrollTrigger.matchMedia({
  "(min-width:901px)":()=>{
    track_.classList.add("pinned");
    const dist=()=>track_.scrollWidth-innerWidth;
-   const tw=gsap.to(track_,{x:()=>-dist(),ease:"none",scrollTrigger:{trigger:"#collPin",start:"top top",end:()=>"+="+dist(),pin:true,scrub:1,invalidateOnRefresh:true,onUpdate:s=>{gsap.set("#collRail",{scaleX:s.progress});const n=Math.min(7,Math.max(1,Math.round(s.progress*7.4)));$("#collNow").textContent=String(n).padStart(2,"0")}}});
+   const tw=gsap.to(track_,{x:()=>-dist(),ease:"none",scrollTrigger:{trigger:"#collPin",start:"top top",end:()=>"+="+dist(),pin:true,scrub:1,invalidateOnRefresh:true,onUpdate:s=>{gsap.set("#collRail",{scaleX:s.progress});const n=Math.min(P.length,Math.max(1,Math.round(s.progress*(P.length+.4))));$("#collNow").textContent=String(n).padStart(2,"0")}}});
    $$(".panel").forEach(pn=>{
      gsap.fromTo($(".obj",pn),{x:0,xPercent:-44},{x:0,xPercent:-56,ease:"none",scrollTrigger:{trigger:pn,containerAnimation:tw,start:"left right",end:"right left",scrub:true}});
      gsap.fromTo($(".big",pn),{xPercent:30},{xPercent:-30,ease:"none",scrollTrigger:{trigger:pn,containerAnimation:tw,start:"left right",end:"right left",scrub:true}});
@@ -1213,7 +1272,7 @@ if(anim){ScrollTrigger.matchMedia({
 });}
 
 /* ═══════ Index ═══════ */
-$("#idxList").innerHTML=P.map((p,i)=>`<li class="idx-row" data-open="${p.id}" data-pid="${p.id}" tabindex="0" role="button" data-c="Abrir"><span class="n">${String(i+1).padStart(2,"0")}</span><span class="nm">${esc(sn(p))}</span><span class="c">${p.catLabel}</span><span class="ar" aria-hidden="true">→</span><img class="th" src="${p.variants[0].cut}" alt="" loading="lazy"></li>`).join("");
+$("#idxList").innerHTML=P.map((p,i)=>`<li class="idx-row" data-open="${p.id}" data-pid="${p.id}" tabindex="0" role="button" data-c="Abrir"><span class="n">${String(i+1).padStart(2,"0")}</span><span class="nm">${esc(sn(p))}</span><span class="c">${esc(p.catLabel)}</span><span class="ar" aria-hidden="true">→</span><img class="th" src="${p.variants[0].cut}" alt="" loading="lazy"></li>`).join("");
 if(fine&&anim){const fl=$("#idxFloat"),im=$("#idxImg");const fx=gsap.quickTo(fl,"left",{duration:.7,ease:"power3"}),fy=gsap.quickTo(fl,"top",{duration:.7,ease:"power3"});
  $("#idxList").addEventListener("pointermove",e=>{fx(e.clientX);fy(e.clientY)});
  $$(".idx-row").forEach(r=>{r.addEventListener("pointerenter",()=>{im.src=byId(r.dataset.pid).variants[0].cut;fl.classList.add("on")});});
@@ -1292,11 +1351,14 @@ function openProduct(id,v=0,srcEl){const p=byId(id);if(!p)return;const first=!pd
  $("#pdThumbs").innerHTML=list.map((it,i)=>`<button aria-pressed="${i===0}" aria-label="Imagen ${i+1}"><img class="${it.obj?"obj":""}" src="${it.src}" alt=""></button>`).join("");
  $$("#pdThumbs button").forEach((b,i)=>b.onclick=()=>{$$("#pdThumbs button").forEach(x=>x.setAttribute("aria-pressed",x===b));showMain(list[i])});
  $("#pdVarWrap").hidden=!hasVar(p);
- $("#pdVars").innerHTML=p.variants.map((x,i)=>`<button class="sw" aria-pressed="${i===v}" data-pv="${i}">${x.name}</button>`).join("");
+ $("#pdVars").innerHTML=p.variants.map((x,i)=>`<button class="sw" aria-pressed="${i===v}" data-pv="${i}">${esc(x.name)}</button>`).join("");
  $$("[data-pv]").forEach(c=>c.onclick=()=>openProduct(id,+c.dataset.pv));
- const colors=hasVar(p)?p.variants.map(x=>x.name).join(", ")+" y otros a pedido":(p.variants[0].name!=="Como en la foto"?p.variants[0].name+" y otros a pedido":"A pedido");
- $("#pdSpec").innerHTML=`<dt>Precio</dt><dd>${priceText(p)} · <a href="${waLink(`Hola Nelumbo, quiero la lista de precios de ${p.name}.`)}" target="_top" rel="noopener">pedir lista</a></dd><dt>Medidas</dt><dd>A elección · <span class="tbd">medidas estándar a confirmar</span></dd><dt>Materiales</dt><dd><span class="tbd">a confirmar por Nelumbo</span></dd><dt>Colores</dt><dd>${colors}</dd><dt>Fabricación</dt><dd>${esc(leadTime(p))}</dd><dt>Envío</dt><dd>A coordinar según tu localidad.</dd>`;
- $("#pdShop").hidden=!canBuy(p);$("#pdShop").href=shopUrl(p)||STORE;
+ const va=p.variants[v]||p.variants[0];
+ const colors=va.color?esc(va.color)+(hasVar(p)?" · otras variantes: "+p.variants.filter(x=>x!==va).map(x=>esc(x.color||x.name)).join(", "):""):hasVar(p)?p.variants.map(x=>esc(x.name)).join(", ")+" y otros a pedido":(va.name!=="Como en la foto"&&va.name!=="Única"?esc(va.name)+" y otros a pedido":"A pedido");
+ $("#pdSpec").innerHTML=`<dt>Precio</dt><dd>${priceText(p,v)}${vPrice(p,v)==null?` · <a href="${waLink(`Hola Nelumbo, quiero la lista de precios de ${p.name}.`)}" target="_top" rel="noopener">pedir lista</a>`:""}</dd><dt>Medidas</dt><dd>${va.size?esc(va.size):`A elección · <span class="tbd">medidas estándar a confirmar</span>`}</dd><dt>Materiales</dt><dd>${va.material?esc(va.material):`<span class="tbd">a confirmar por Nelumbo</span>`}</dd><dt>Colores</dt><dd>${colors}</dd><dt>Fabricación</dt><dd>${esc(leadTime(p))}</dd><dt>Envío</dt><dd>A coordinar según tu localidad.</dd>`;
+ const shop=$("#pdShop"),note=$("#pdPayNote");shop.hidden=!(isML(p)||isMP(p));note.hidden=shop.hidden;
+ if(isML(p)){shop.href=payOf(p).url;shop.target="_blank";shop.removeAttribute("data-buy");shop.textContent="Comprar en Mercado Libre ↗";note.textContent="La compra se hace en Mercado Libre. Esa venta y tus datos no se registran automáticamente en esta web.";}
+ else if(isMP(p)){shop.href="#";shop.removeAttribute("target");shop.dataset.buy=p.id;shop.dataset.v=v;shop.textContent="Pagar con Mercado Pago";note.textContent=`Primero registrás el pedido (1 unidad, retiro) y después pagás ${priceText(p,v)} en Mercado Pago. El pago se confirma cuando lo verificamos.`;}
  $("#pdWa").href=waLink(`Hola Nelumbo, me interesa ${p.name}${hasVar(p)?" ("+p.variants[v].name+")":""}. ¿Me pasan precio y medidas disponibles?`);
  const rel=P.filter(x=>x.id!==id).sort((a,b)=>(b.cat===p.cat)-(a.cat===p.cat)).slice(0,3);
  $("#pdRel").innerHTML=rel.map(r=>`<button data-open="${r.id}"><div class="rph"><img src="${r.variants[0].cut}" alt="" loading="lazy"></div><span>${esc(sn(r))}</span></button>`).join("");
@@ -1324,16 +1386,58 @@ function saveCart(){store.set("nelumbo-cart",cart);renderCart()}
 function addToCart(id,v=0,fromImg){const ex=cart.find(c=>c.id===id&&c.v===v);if(ex)ex.qty=Math.min(99,ex.qty+1);else cart.push({id,v,qty:1});saveCart();toast(`${sn(byId(id))} agregada a tu selección`);track("add_to_cart",{item_id:id});
  if(fromImg&&anim){const r=fromImg.getBoundingClientRect(),t=$("#cartCount").getBoundingClientRect();const f=document.createElement("img");f.src=byId(id).variants[v].cut;f.className="fly";f.style.objectFit="contain";Object.assign(f.style,{left:r.left+r.width/2-50+"px",top:r.top+r.height/2-60+"px",width:"100px",height:"120px"});document.body.appendChild(f);
   gsap.to(f,{left:t.left-10,top:t.top-14,width:30,height:36,opacity:.3,duration:1,ease:"power3.inOut",onComplete:()=>{f.remove();gsap.fromTo("#cartCount",{scale:1.6},{scale:1,duration:.7,ease:"back.out(3)"})}})}}
-function renderCart(){cart=cart.filter(c=>byId(c.id)&&byId(c.id).variants[c.v]&&Number.isInteger(c.qty)&&c.qty>0);$("#orderSubmit").disabled=!cart.length;$("#cartTotal").textContent=cart.some(c=>byId(c.id).price==null)?"Total a confirmar":money(cart.reduce((n,c)=>n+byId(c.id).price*c.qty,0));$("#cartCount").textContent=cart.reduce((a,c)=>a+c.qty,0);const L=$("#cartList");
- if(!cart.length){L.innerHTML=`<p class="cart-empty">Todavía no elegiste piezas. Empezá por la colección.</p>`;$("#cartWa").href=waLink("Hola Nelumbo, quiero hacer una consulta.");return}
- L.innerHTML=cart.map((c,i)=>{const p=byId(c.id),va=p.variants[c.v];return `<div class="ci"><div class="rph"><img src="${va.cut}" alt=""></div><div><b>${esc(p.name)}</b><small>${hasVar(p)?va.name+" · ":""}${priceText(p)}</small></div><div class="qty"><button aria-label="Quitar uno" data-q="${i}" data-d="-1">−</button><span>${c.qty}</span><button aria-label="Sumar uno" data-q="${i}" data-d="1">+</button></div></div>`}).join("");
+function cartLine(c){const p=byId(c.id);const u=vPrice(p,c.v);return {p,va:p.variants[c.v],u,line:u==null?null:Math.round(u*100)*c.qty}}
+function sumBlock(lines,delivery){const known=lines.filter(l=>l.line!=null).reduce((n,l)=>n+l.line,0);const pend=lines.some(l=>l.line==null);
+ const ship=delivery==="retiro"?0:null;const total=!pend&&ship!=null?known+ship:null;
+ return `<dl class="co-tot"><dt>Subtotal</dt><dd>${pend?(known?money(known/100)+" + a confirmar":"A confirmar"):money(known/100)}</dd>${delivery?`<dt>${delivery==="retiro"?"Retiro":"Envío"}</dt><dd>${delivery==="retiro"?"Sin cargo":"A confirmar"}</dd>`:""}<dt class="t">Total</dt><dd class="t">${total!=null?money(total/100):"A confirmar"}</dd></dl>${total==null?`<p class="co-note">No es un total final: ${pend?"hay precios":""}${pend&&ship==null?" y ":""}${ship==null?"el costo de envío":""} ${pend&&ship==null?"están":"está"} a confirmar. Te pasamos el importe exacto antes de cobrar.</p>`:""}`}
+function renderCart(){cart=cart.filter(c=>byId(c.id)&&!byId(c.id)._gone&&byId(c.id).variants[c.v]&&Number.isInteger(c.qty)&&c.qty>0);$("#cartCount").textContent=cart.reduce((a,c)=>a+c.qty,0);const L=$("#cartList");$("#toCheckout").disabled=!cart.length;
+ if(!cart.length){L.innerHTML=`<p class="cart-empty">Todavía no elegiste piezas. Empezá por la colección.</p>`;$("#cartSum").innerHTML="";$("#cartWa").href=waLink("Hola Nelumbo, quiero hacer una consulta.");return}
+ L.innerHTML=cart.map((c,i)=>{const p=byId(c.id),va=p.variants[c.v];return `<div class="ci"><div class="rph"><img src="${esc(va.cut)}" alt=""></div><div><b>${esc(p.name)}</b><small>${hasVar(p)?esc(va.name)+" · ":""}${priceText(p,c.v)}</small></div><div class="qty"><button aria-label="Quitar uno" data-q="${i}" data-d="-1">−</button><span>${c.qty}</span><button aria-label="Sumar uno" data-q="${i}" data-d="1">+</button></div></div>`}).join("");
  $$("[data-q]",L).forEach(b=>b.onclick=()=>{const c=cart[+b.dataset.q];c.qty=Math.min(99,c.qty+(+b.dataset.d));if(c.qty<1)cart.splice(+b.dataset.q,1);saveCart()});
+ $("#cartSum").innerHTML=sumBlock(cart.map(cartLine),null);
  $("#cartWa").href=waLink(`Hola Nelumbo, quiero cotizar esta selección:\n${cart.map(c=>{const p=byId(c.id);return `• ${c.qty} × ${p.name}${hasVar(p)?" ("+p.variants[c.v].name+")":""}`}).join("\n")}\n¿Me pasan precios y medidas disponibles?`)}
 renderCart();
-$("#orderForm").onsubmit=async e=>{e.preventDefault();const btn=$("#orderSubmit"),out=$("#orderStatus");btn.disabled=true;out.textContent="Guardando pedido…";try{const values=Object.fromEntries(new FormData(e.target));const key=sessionStorage.getItem("nelumbo-order-key")||crypto.randomUUID();sessionStorage.setItem("nelumbo-order-key",key);const r=await fetch("/api/orders",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({...values,items:cart,key})});const d=await r.json();if(!r.ok)throw Error(d.error||"No se pudo guardar");out.textContent="Pedido "+d.id.slice(0,8)+" registrado. Pendiente de confirmación. Continuá por WhatsApp.";$("#cartWa").href=waLink(`Hola Nelumbo, registré el pedido ${d.id}.\nNombre: ${values.name}\nContacto: ${values.contact}\nEntrega: ${values.delivery}\n${cart.map(c=>{const p=byId(c.id);return `${c.qty} × ${p.name} · ${p.variants[c.v].name} · ${priceText(p)} por unidad`;}).join("\n")}\nQuiero confirmar disponibilidad, envío y pago.`);$("#cartWa").textContent="Continuar pedido por WhatsApp";sessionStorage.removeItem("nelumbo-order-key");cart=[];store.set("nelumbo-cart",[]);$("#cartCount").textContent="0";$("#cartList").innerHTML="<p class=\"cart-empty\">Tu pedido quedó registrado.</p>";}catch(err){out.textContent=err.message;btn.disabled=false;}};
+/* ── Checkout: registro del pedido antes de pagar ── */
+const CO={mode:"cart",items:[],data:null,busy:false};
+function coItems(){return CO.mode==="cart"?cart:CO.items}
+function showStep(id){["stepCart","stepForm","stepReview","stepDone"].forEach(x=>$("#"+x).hidden=x!==id);$("#cartTitle").textContent=id==="stepCart"?"Mi selección":id==="stepDone"?"Pedido registrado":"Tu pedido";const sc=$("#"+id);if(sc)sc.scrollTop=0}
+function startCheckout(mode,items){CO.mode=mode;CO.items=items||[];if(!coItems().length)return;$("#coKicker").textContent=mode==="mp"?"Pagás con Mercado Pago después de registrar tu pedido. El enlace cobra 1 unidad, con retiro.":"Completá tus datos para registrar el pedido.";$("#coErr").textContent="";showStep("stepForm");if(!cartOv.classList.contains("open"))openOv(cartOv);setTimeout(()=>$("#coName").focus({preventScroll:true}),350);track("begin_checkout",{mode})}
+$("#toCheckout").onclick=()=>startCheckout("cart");
+$$(".co-back").forEach(b=>b.onclick=()=>showStep(b.dataset.step==="form"?"stepForm":CO.mode==="cart"?"stepCart":(closeOv(cartOv),"stepCart")));
+$$('#stepForm [name="delivery"]').forEach(r=>r.onchange=()=>{const envio=$('#stepForm [name="delivery"]:checked').value==="envio";$("#coShip").hidden=!envio;if(envio&&CO.mode==="mp")$("#coKicker").textContent="Con envío, te confirmamos el costo y te enviamos un enlace de pago por el total por WhatsApp."});
+function phoneOk(v){const d=v.replace(/\D/g,"");return d.length>=8&&d.length<=15}
+$("#stepForm").onsubmit=e=>{e.preventDefault();const f=new FormData(e.target),d=Object.fromEntries(f);d.marketing=$("#coMarketing").checked;const err=$("#coErr");
+ const bad=(m,el)=>{err.textContent=m;if(el)el.focus();return false};
+ if((d.name||"").trim().length<2)return bad("Ingresá tu nombre y apellido.",$("#coName"));
+ if(!phoneOk(d.phone||""))return bad("Ingresá un WhatsApp o teléfono con código de área.",$("#coPhone"));
+ if(d.email&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email.trim()))return bad("El email no parece válido.",$("#coEmail"));
+ if(d.delivery==="envio"&&((d.address||"").trim().length<4||(d.city||"").trim().length<2))return bad("Para el envío, completá dirección y localidad.",$("#coAddress"));
+ err.textContent="";CO.data=d;renderReview();showStep("stepReview")};
+function renderReview(){const d=CO.data,lines=coItems().map(c=>({...cartLine(c),qty:c.qty}));
+ $("#coReview").innerHTML=`<ul class="co-items">${lines.map(l=>`<li><span>${l.qty} × ${esc(l.p.name)}${hasVar(l.p)||l.va.name!=="Como en la foto"?`<small>${esc(l.va.name)}${[l.va.color,l.va.size,l.va.material].filter(Boolean).map(x=>" · "+esc(x)).join("")}</small>`:""}<small>${l.u==null?"Precio a confirmar":money(l.u)+" c/u"}</small></span><b>${l.line==null?"A confirmar":money(l.line/100)}</b></li>`).join("")}</ul>${sumBlock(lines,d.delivery)}
+ <dl class="co-data"><dt>Nombre</dt><dd>${esc(d.name)}</dd><dt>WhatsApp</dt><dd>${esc(d.phone)}</dd>${d.email?`<dt>Email</dt><dd>${esc(d.email)}</dd>`:""}<dt>Entrega</dt><dd>${d.delivery==="envio"?"Envío a "+esc(d.address)+", "+esc(d.city):"Retiro"}</dd>${d.notes?`<dt>Notas</dt><dd>${esc(d.notes)}</dd>`:""}</dl>`;$("#coErr2").textContent=""}
+async function refreshCatalog(){try{const r=await fetch("/api/products",{cache:"no-store"});const d=await r.json();const ids=new Set(d.products.map(n=>n.id));d.products.forEach(n=>{const p=byId(n.id);if(p)Object.assign(p,n)});P.forEach(p=>{if(!ids.has(p.id))p._gone=true});CO.items=CO.items.filter(c=>byId(c.id)&&!byId(c.id)._gone);renderCart();if(CO.data)renderReview()}catch(e){}}
+function orderKey(payload){const sig=JSON.stringify(payload);try{const prev=JSON.parse(sessionStorage.getItem("nd-order")||"null");if(prev&&prev.sig===sig)return prev.key;const key=crypto.randomUUID();sessionStorage.setItem("nd-order",JSON.stringify({sig,key}));return key}catch(e){return crypto.randomUUID()}}
+$("#coConfirm").onclick=async()=>{if(CO.busy)return;if(ND.preview){$("#coErr2").textContent="Vista previa: los pedidos no se registran desde acá.";return}
+ const btn=$("#coConfirm"),err=$("#coErr2"),items=coItems().map(c=>({id:c.id,v:c.v,qty:c.qty})),seen={};coItems().forEach(c=>{const u=vPrice(byId(c.id),c.v);seen[c.id+":"+c.v]=u==null?null:Math.round(u*100)});
+ const payload={...CO.data,items,seen};const key=orderKey(payload);CO.busy=true;btn.disabled=true;btn.querySelector(".l").textContent="Registrando…";err.textContent="";
+ try{let r,d;for(let attempt=0;attempt<3;attempt++){try{r=await fetch("/api/orders",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({...payload,key})});d=await r.json();break}catch(netErr){if(attempt===2)throw Error("Sin conexión. Revisá tu internet y volvé a tocar Confirmar: no se duplicará el pedido.");await new Promise(res=>setTimeout(res,800*(attempt+1)))}}
+  if(!r.ok){if(d&&d.refresh)await refreshCatalog();throw Error(d&&d.error||"No pudimos registrar el pedido.")}
+  try{sessionStorage.removeItem("nd-order")}catch(e){}if(CO.mode==="cart"){cart=[];saveCart()}renderDone(d);showStep("stepDone");track("order_registered",{order:d.number})}
+ catch(e2){err.textContent=e2.message}finally{CO.busy=false;btn.disabled=false;btn.querySelector(".l").textContent="Confirmar pedido"}};
+function renderDone(o){const st=`${location.origin}/pedido/${o.number}?t=${o.token}`;const lines=o.items.map(i=>`• ${i.qty} × ${i.product_name}${i.variant_name?" ("+i.variant_name+")":""} — ${i.line_total_cents==null?"a confirmar":money(i.line_total_cents/100)}`).join("\n");
+ const msg=`Hola Nelumbo, registré el pedido ${o.number}.\n${lines}\nEntrega: ${o.delivery==="envio"?"envío a "+(o.city||""):"retiro"}\nTotal: ${o.totalCents==null?"a confirmar":money(o.totalCents/100)}\nQuiero confirmar disponibilidad, pago y entrega.\nEstado del pedido: ${st}`;
+ const pay=o.directPayment?`<a class="btn btn-solid" href="${esc(o.directPayment.url)}" target="_blank" rel="noopener">${o.directPayment.kind==="mercadolibre"?"Comprar en Mercado Libre":"Pagar con Mercado Pago"} ↗</a><p class="co-note">Abrir el enlace no confirma el pago: lo verificamos en nuestra cuenta y actualizamos el estado de tu pedido.</p>`:"";
+ $("#coDone").innerHTML=`<span class="eyebrow" style="color:var(--bronze)">Pedido registrado</span><h3 class="co-num">${esc(o.number)}</h3><p class="co-state">Estado: <b>Pendiente</b> · Pago: <b>pendiente</b></p>
+ <ol class="co-next"><li>Revisamos disponibilidad, medidas y plazo.</li><li>Te escribimos por WhatsApp para confirmar${o.totalCents==null?" el importe final":""} y la forma de pago.</li><li>Coordinamos ${o.delivery==="envio"?"el envío":"el retiro"}.</li></ol>
+ ${pay}<a class="btn ${pay?"btn-ghost":"btn-solid"}" href="${waLink(msg)}" target="_top" rel="noopener">Enviar resumen por WhatsApp</a><a class="btn btn-ghost" href="${esc(st)}" target="_blank" rel="noopener">Ver el estado de mi pedido</a>
+ <p class="co-note">Guardá el enlace de estado: te sirve para seguir tu pedido.</p>`}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-buy]");if(b){e.preventDefault();const p=byId(b.dataset.buy);if(!p)return;const v=+(b.dataset.v||0);if(pdOv.classList.contains("open"))closeProduct();startCheckout("mp",[{id:p.id,v,qty:1}]);const r=$('#stepForm [value="retiro"]');if(r)r.checked=true;$("#coShip").hidden=true;return}
+ const a=e.target.closest("[data-add]");if(a){e.preventDefault();addToCart(a.dataset.add,0,a.closest(".quick-card")?$(".quick-photo img",a.closest(".quick-card")):null);return}
+ const ml=e.target.closest("[data-ml]");if(ml)track("click_mercadolibre",{item_id:ml.dataset.ml})});
 function openOv(ov){ov.classList.add("open");ov.setAttribute("aria-hidden","false");lock(true)}
 function closeOv(ov){if(!ov.classList.contains("open"))return;ov.classList.remove("open");ov.setAttribute("aria-hidden","true");if(!$$(".ov.open").length)lock(false)}
-$("#cartBtn").onclick=()=>{openOv(cartOv);track("view_cart")};
+$("#cartBtn").onclick=()=>{if($("#stepDone").hidden||cart.length)showStep("stepCart");openOv(cartOv);track("view_cart")};
 $$(".ov [data-close]").forEach(b=>b.addEventListener("click",()=>closeOv(b.closest(".ov"))));
 $("#cartWa").addEventListener("click",()=>track("begin_checkout_whatsapp"));
 const lbOv=$("#lbOv");
@@ -1376,7 +1480,7 @@ function draw(t=ctx,o={}){if(!S.room)return;const W=t.canvas.width,H=t.canvas.he
  t.drawImage(im,-b.w/2,p.type==="table"?-b.h:0,b.w,b.h);t.filter="none";t.restore()}
 function setRoom(img,name,isSample){const k=Math.min(1,MAXW/Math.max(img.width,img.height));cv.width=Math.round(img.width*k);cv.height=Math.round(img.height*k);S.room=img;S.isSample=isSample;roomStats();$("#roomName").textContent=isSample?"Ambiente de ejemplo":"Tu espacio";defaultPlacement();draw();hideResult();
  if(anim)gsap.fromTo(cv,{opacity:0,scale:1.05,filter:"blur(10px)"},{opacity:1,scale:1,filter:"blur(0px)",duration:1.2,ease:"expo.out",clearProps:"filter,transform"})}
-async function useSample(){const im=await loadImg("assets/img/ambiente-ejemplo.jpg");S.file=null;setRoom(im,"Ambiente de ejemplo",true);setProg(1)}
+async function useSample(){const im=await loadImg("/img/ambiente-ejemplo.jpg");S.file=null;setRoom(im,"Ambiente de ejemplo",true);setProg(1)}
 $("#useSample").onclick=useSample;
 let consented=false;try{consented=sessionStorage.getItem("nelumbo-consent")==="1"}catch(e){}
 $("#upBtn").onclick=()=>{if(consented)$("#roomFile").click();else openOv($("#consentOv"))};
@@ -1461,7 +1565,7 @@ const dlP=Promise.resolve({save:async({filename,data})=>{const u=URL.createObjec
 $("#aDl").onclick=async()=>{const dl=await dlP,st=$("#actStatus");if(!dl||!resBlob){openLightbox(resURL,"Mantené presionada la imagen para guardarla");st.textContent="Mantené presionada (o clic derecho) la imagen para guardarla.";return}
  try{await dl.save({filename:`nelumbo-${S.lamp}-visualizacion.jpg`,data:resBlob});st.textContent="Visualización descargada.";track("studio_download")}catch(e){if(e&&e.code==="declined")st.textContent="Descarga cancelada.";else{openLightbox(resURL,"Mantené presionada la imagen para guardarla");st.textContent="Mantené presionada (o clic derecho) la imagen para guardarla."}}};
 $("#aShare").onclick=()=>{copyText(`Mirá cómo quedaría ${curP().name} de Nelumbo Deco en mi casa. ${STORE}`);$("#actStatus").textContent="Texto copiado. Pegalo junto con la imagen descargada donde quieras compartirla."};
-Promise.all([loadImg("assets/img/ambiente-ejemplo.jpg"),loadImg(P[0].variants[0].cut)]).then(([room])=>{const k=Math.min(1,MAXW/Math.max(room.width,room.height));cv.width=Math.round(room.width*k);cv.height=Math.round(room.height*k);S.room=room;roomStats();$(".lamp-opt").setAttribute("aria-pressed","true");defaultPlacement();sync();draw()}).catch(()=>{});
+Promise.all([loadImg("/img/ambiente-ejemplo.jpg"),loadImg(P[0].variants[0].cut)]).then(([room])=>{const k=Math.min(1,MAXW/Math.max(room.width,room.height));cv.width=Math.round(room.width*k);cv.height=Math.round(room.height*k);S.room=room;roomStats();$(".lamp-opt").setAttribute("aria-pressed","true");defaultPlacement();sync();draw()}).catch(()=>{});
 setTimeout(()=>lampOpts.forEach(o=>loadImg(o.v.cut).catch(()=>{})),3000);
 
 /* ═══════ CONCIERGE ═══════ */
@@ -1633,4 +1737,4 @@ $("#proForm").onsubmit=e=>{e.preventDefault();const n=$("#pfName"),m=$("#pfMail"
 })();
 </script>
 
-</body></html>
+<a class="admin-link" href="/admin">Administrar catálogo</a></body></html>
