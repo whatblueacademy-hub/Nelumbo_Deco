@@ -247,14 +247,7 @@ export async function consumeToken(req: Request, tokenRaw: unknown, password: un
   return row.email;
 }
 
-export async function changePassword(req: Request, admin: Admin, current: unknown, next: unknown) {
-  const user = await db()
-    .prepare("SELECT password_hash, password_salt, password_iterations FROM admin_users WHERE id = ?")
-    .bind(admin.id)
-    .first<{ password_hash: string; password_salt: string; password_iterations: number }>();
-  if (!user?.password_hash) throw new HttpError(400, "No se pudo verificar la clave actual.");
-  const candidate = await derive(String(current ?? ""), user.password_salt, user.password_iterations);
-  if (!timingSafeEqual(candidate, user.password_hash)) throw new HttpError(400, "La clave actual no es correcta.");
+export async function changePassword(req: Request, admin: Admin, next: unknown) {
   const problem = passwordProblem(next, admin.email);
   if (problem) throw new HttpError(400, problem);
   const { hash, salt, iterations } = await hashPassword(String(next));

@@ -21,7 +21,7 @@ export function adminApi(req: Request, segments: string[]) {
 
     if (a === "password" && m === "POST") {
       const body = await readJson(req);
-      await changePassword(req, admin, body.current, body.next);
+      await changePassword(req, admin, body.next);
       return json({ ok: true });
     }
 
