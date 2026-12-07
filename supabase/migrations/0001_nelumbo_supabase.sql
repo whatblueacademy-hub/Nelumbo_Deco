@@ -178,6 +178,13 @@ CREATE TABLE IF NOT EXISTS audit_log (
   detail TEXT
 );
 
+CREATE TABLE IF NOT EXISTS shop_settings (
+  key TEXT PRIMARY KEY,
+  value TEXT NOT NULL,
+  updated_at TEXT NOT NULL,
+  updated_by TEXT
+);
+
 -- ───────────── Row Level Security (bloqueo total a la API pública PostgREST) ─────────────
 ALTER TABLE admin_users ENABLE ROW LEVEL SECURITY;
 ALTER TABLE admin_sessions ENABLE ROW LEVEL SECURITY;
@@ -191,6 +198,7 @@ ALTER TABLE shop_order_items ENABLE ROW LEVEL SECURITY;
 ALTER TABLE shop_payments ENABLE ROW LEVEL SECURITY;
 ALTER TABLE shop_order_events ENABLE ROW LEVEL SECURITY;
 ALTER TABLE audit_log ENABLE ROW LEVEL SECURITY;
+ALTER TABLE shop_settings ENABLE ROW LEVEL SECURITY;
 
 -- ───────────── Catálogo inicial (7 piezas originales, precios en "Consultar") ─────────────
 INSERT INTO shop_products (id, sort, visible, published, draft, created_at, updated_at, published_at, updated_by) VALUES

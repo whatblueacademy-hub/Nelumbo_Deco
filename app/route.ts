@@ -1,10 +1,12 @@
 import { publicCatalog } from "@/lib/server/catalog";
-import { renderStore } from "@/lib/server/pages";
+import { isMaintenanceMode } from "@/lib/server/core";
+import { maintenancePage, renderStore } from "@/lib/server/pages";
 
 export const dynamic = "force-dynamic";
 
 export async function GET() {
   try {
+    if (await isMaintenanceMode()) return maintenancePage();
     return renderStore(await publicCatalog());
   } catch (error) {
     console.error(error);

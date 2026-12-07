@@ -1,6 +1,6 @@
 import { changePassword, createToken, normalizeEmail, requireAdmin } from "./auth";
 import { adminProducts, productAction, saveProduct } from "./catalog";
-import { HttpError, audit, cleanText, db, handle, json, nowIso, readJson, requestOrigin, setting, storeWhatsapp } from "./core";
+import { HttpError, audit, cleanText, db, handle, isMaintenanceMode, json, nowIso, readJson, requestOrigin, setMaintenanceMode, setting, storeWhatsapp } from "./core";
 import { exportCsv } from "./csv";
 import { uploadImage } from "./media";
 import { createManualOrder, customerDetail, listCustomers, listOrders, orderAction, orderDetail, updateCustomer } from "./orders";
@@ -17,7 +17,13 @@ export function adminApi(req: Request, segments: string[]) {
     const m = req.method;
     const id = b ? Number(b) : NaN;
 
-    if (a === "me" && m === "GET") return json({ admin, whatsapp: storeWhatsapp() });
+    if (a === "me" && m === "GET") return json({ admin, whatsapp: storeWhatsapp(), maintenance: await isMaintenanceMode() });
+
+    if (a === "maintenance" && m === "POST") {
+      const body = await readJson(req);
+      const maintenance = await setMaintenanceMode(actor, body.enabled === true);
+      return json({ ok: true, maintenance });
+    }
 
     if (a === "password" && m === "POST") {
       const body = await readJson(req);

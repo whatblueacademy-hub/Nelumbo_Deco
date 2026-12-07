@@ -1,4 +1,4 @@
-import { assertSameOrigin, handle, json, readJson } from "@/lib/server/core";
+import { HttpError, assertSameOrigin, handle, isMaintenanceMode, json, readJson } from "@/lib/server/core";
 import { createWebOrder } from "@/lib/server/orders";
 
 export const dynamic = "force-dynamic";
@@ -7,6 +7,9 @@ export const dynamic = "force-dynamic";
 export function POST(req: Request) {
   return handle(async () => {
     assertSameOrigin(req);
+    if (await isMaintenanceMode()) {
+      throw new HttpError(503, "La tienda está en mantenimiento en este momento. Escribinos por WhatsApp.");
+    }
     return json(await createWebOrder(await readJson(req, 32 * 1024)), 201);
   });
 }

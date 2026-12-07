@@ -310,3 +310,28 @@ export async function audit(actor: string, entity: string, entityId: string | nu
     .bind(nowIso(), actor, entity, entityId, action, detail === undefined ? null : JSON.stringify(detail).slice(0, 4000))
     .run();
 }
+
+export async function isMaintenanceMode(): Promise<boolean> {
+  try {
+    const row = await db()
+      .prepare("SELECT value FROM shop_settings WHERE key = 'maintenance_mode'")
+      .first<{ value: string }>();
+    return row?.value === "1";
+  } catch {
+    return false;
+  }
+}
+
+export async function setMaintenanceMode(actor: string, enabled: boolean): Promise<boolean> {
+  const now = nowIso();
+  const value = enabled ? "1" : "0";
+  await db()
+    .prepare(
+      `INSERT INTO shop_settings (key, value, updated_at, updated_by) VALUES ('maintenance_mode', ?, ?, ?)
+       ON CONFLICT (key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at, updated_by = excluded.updated_by`,
+    )
+    .bind(value, now, actor)
+    .run();
+  await audit(actor, "settings", "maintenance_mode", enabled ? "enable" : "disable");
+  return enabled;
+}

@@ -133,6 +133,20 @@ export function orderStatusPage(v: any | null) {
   return html(page(`Pedido ${v.number}`, body), 200, { "Referrer-Policy": "no-referrer" });
 }
 
+export function maintenancePage() {
+  const wa = `https://api.whatsapp.com/send?phone=${storeWhatsapp()}&text=${encodeURIComponent("Hola Nelumbo, vi que la web está en mantenimiento y quería hacer una consulta.")}`;
+  const body = `<img class="logo" src="/img/logo-h.png" alt="Nelumbo Deco">
+  <span class="eyebrow">Sitio en mantenimiento</span>
+  <h1>Estamos renovando la tienda.</h1>
+  <p>Estamos preparando novedades y actualizando nuestro catálogo. Muy pronto volvemos a abrir la web.</p>
+  <div class="card" style="margin-top:26px">
+    <p style="margin:0;color:var(--ink)">Mientras tanto, seguimos atendiendo consultas y pedidos personalizados por WhatsApp.</p>
+  </div>
+  <a class="btn" href="${wa}" rel="noopener">Escribir por WhatsApp</a>
+  <p class="small" style="margin-top:28px">© Nelumbo Deco · <a href="/admin">Acceso administración</a></p>`;
+  return html(page("En mantenimiento", body), 503, { "Retry-After": "3600" });
+}
+
 /* ───────── Privacidad ───────── */
 
 export function privacyPage() {
