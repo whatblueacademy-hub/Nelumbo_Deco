@@ -1,8 +1,8 @@
 #!/usr/bin/env node
-// Aplica la migración SQL de Nelumbo Deco directamente sobre la base PostgreSQL de Supabase.
+// Aplica todas las migraciones SQL de Nelumbo Deco directamente sobre la base PostgreSQL de Supabase.
 // Uso: npm run db:migrate  (lee DATABASE_URL desde .env.local, .env o variables de entorno)
 
-import { readFileSync, existsSync } from "node:fs";
+import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 import pg from "pg";
@@ -16,8 +16,8 @@ if (!url || url.includes("[YOUR-DATABASE-PASSWORD]")) {
   process.exit(1);
 }
 
-const sqlPath = path.join(root, "supabase", "migrations", "0001_nelumbo_supabase.sql");
-const sql = readFileSync(sqlPath, "utf8");
+const migDir = path.join(root, "supabase", "migrations");
+const files = readdirSync(migDir).filter((f) => f.endsWith(".sql")).sort();
 
 const client = new pg.Client({
   connectionString: url,
@@ -26,9 +26,17 @@ const client = new pg.Client({
 
 try {
   await client.connect();
-  await client.query(sql);
-  const { rows } = await client.query("SELECT COUNT(*)::int AS total FROM shop_products");
-  console.log(`Migración aplicada correctamente en Supabase. Productos en catálogo: ${rows[0].total}`);
+  for (const file of files) {
+    const sql = readFileSync(path.join(migDir, file), "utf8");
+    await client.query(sql);
+    console.log(`OK migración: ${file}`);
+  }
+  const [prods, cats, gcs] = await Promise.all([
+    client.query("SELECT COUNT(*)::int AS n FROM shop_products"),
+    client.query("SELECT COUNT(*)::int AS n FROM shop_categories"),
+    client.query("SELECT COUNT(*)::int AS n FROM shop_gift_cards"),
+  ]);
+  console.log(`Supabase listo → Productos: ${prods.rows[0].n} · Categorías/Subcategorías: ${cats.rows[0].n} · Gift Cards: ${gcs.rows[0].n}`);
 } finally {
   await client.end();
 }

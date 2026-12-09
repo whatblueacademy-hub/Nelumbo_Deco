@@ -1,3 +1,4 @@
+import { type CategoryRow, categoryMap } from "./categories";
 import { HttpError, audit, cleanText, db, nowIso } from "./core";
 
 /** Texto de catálogo: sin caracteres < > (defensa adicional contra inyección de HTML). */
@@ -12,7 +13,7 @@ export type Variant = {
 
 export type ProductData = {
   name: string; short: string; desc: string;
-  cat: keyof typeof CATEGORIES; line: "handmade" | "3d" | "other";
+  cat: string; subcat: string; line: "handmade" | "3d" | "other";
   priceCents: number | null; showPrice: boolean;
   availability: "available" | "out_of_stock" | "on_order"; leadTime: string; largeModel: boolean;
   paymentUrl: string;
@@ -21,9 +22,10 @@ export type ProductData = {
 };
 
 export const CATEGORIES = {
-  colgante: { label: "Lámpara colgante", type: "pendant" },
-  velador: { label: "Velador", type: "table" },
-  pie: { label: "Lámpara de pie", type: "table" },
+  colgante: { label: "Lámparas colgantes", type: "pendant" },
+  velador: { label: "Veladores", type: "table" },
+  muebles: { label: "Muebles", type: "table" },
+  deco: { label: "Deco", type: "table" },
 } as const;
 
 export const MAX_PRICE_CENTS = 100_000_000_000; // $ 1.000.000.000
@@ -94,10 +96,27 @@ function num(value: unknown, min: number, max: number, fallback: number) {
   return Number.isFinite(n) ? Math.min(max, Math.max(min, n)) : fallback;
 }
 
-export function validateProduct(raw: Record<string, any>): ProductData {
+export function validateProduct(raw: Record<string, any>, cats?: Map<string, CategoryRow>): ProductData {
   const name = plain(raw.name, 100);
   if (!name) throw new HttpError(400, "Ingresá el nombre del producto.");
-  const cat = (Object.keys(CATEGORIES) as (keyof typeof CATEGORIES)[]).includes(raw.cat) ? raw.cat : "colgante";
+
+  let cat = cleanText(raw.cat, 80);
+  let subcat = cleanText(raw.subcat, 80);
+  if (cats && cats.size > 0) {
+    const top = cats.get(cat);
+    if (!top || top.parent_id) {
+      const firstTop = [...cats.values()].find((c) => !c.parent_id);
+      cat = firstTop ? firstTop.id : "colgante";
+    }
+    if (subcat) {
+      const subRow = cats.get(subcat);
+      if (!subRow || subRow.parent_id !== cat) subcat = "";
+    }
+  } else {
+    if (!cat || !/^[a-z0-9_-]{1,80}$/i.test(cat)) cat = "colgante";
+    if (subcat && !/^[a-z0-9_-]{1,80}$/i.test(subcat)) subcat = "";
+  }
+
   const line = raw.line === "3d" || raw.line === "handmade" ? raw.line : "other";
   const priceCents = cents(raw.priceCents, "Precio");
   const showPrice = raw.showPrice === true;
@@ -137,6 +156,7 @@ export function validateProduct(raw: Record<string, any>): ProductData {
     short: plain(raw.short, 40),
     desc: plain(raw.desc, 1500),
     cat,
+    subcat,
     line,
     priceCents,
     showPrice,
@@ -162,8 +182,15 @@ export function variantPriceCents(p: ProductData, v: Variant): number | null {
   return v.priceCents ?? p.priceCents;
 }
 
-export function toPublic(id: string, p: ProductData) {
-  const cat = CATEGORIES[p.cat] || CATEGORIES.colgante;
+export function toPublic(id: string, p: ProductData, cats?: Map<string, CategoryRow>) {
+  const catRow = cats?.get(p.cat);
+  const subRow = p.subcat ? cats?.get(p.subcat) : undefined;
+  const fallback = (CATEGORIES as Record<string, { label: string; type: string }>)[p.cat] || { label: "Producto", type: "table" };
+  const catName = catRow?.name || fallback.label;
+  const subcatName = subRow && subRow.parent_id === p.cat ? subRow.name : "";
+  const catLabel = subcatName ? `${catName} · ${subcatName}` : catName;
+  const type = catRow?.studio_type || fallback.type;
+
   const pay = classifyPaymentUrlSafe(p.paymentUrl);
   const prices = p.variants.map((v) => variantPriceCents(p, v));
   const uniformPrice = prices.every((x) => x !== null && x === prices[0]);
@@ -173,8 +200,11 @@ export function toPublic(id: string, p: ProductData) {
     ...(p.short ? { short: p.short } : {}),
     desc: p.desc,
     cat: p.cat,
-    catLabel: cat.label,
-    type: cat.type,
+    subcat: subcatName ? p.subcat : "",
+    catName,
+    subcatName,
+    catLabel,
+    type,
     line: p.line,
     price: p.showPrice && p.priceCents !== null ? p.priceCents / 100 : null,
     photos: p.photos,
@@ -210,21 +240,32 @@ function classifyPaymentUrlSafe(url: string) {
 
 type Row = { id: string; sort: number; visible: number; published: string | null; draft: string | null; created_at: string; updated_at: string; published_at: string | null; updated_by: string | null };
 
-const parse = (s: string | null) => (s ? (JSON.parse(s) as ProductData) : null);
+const parse = (s: string | null) => {
+  if (!s) return null;
+  const p = JSON.parse(s) as ProductData;
+  if (p.subcat === undefined) p.subcat = "";
+  return p;
+};
 
 export async function publicCatalog() {
-  const { results } = await db()
-    .prepare("SELECT id, published FROM shop_products WHERE visible = 1 AND published IS NOT NULL ORDER BY sort, id")
-    .all<{ id: string; published: string }>();
-  return results.map((r) => toPublic(r.id, parse(r.published)!));
+  const [{ results }, cats] = await Promise.all([
+    db()
+      .prepare("SELECT id, published FROM shop_products WHERE visible = 1 AND published IS NOT NULL ORDER BY sort, id")
+      .all<{ id: string; published: string }>(),
+    categoryMap(),
+  ]);
+  return results.map((r) => toPublic(r.id, parse(r.published)!, cats));
 }
 
 /** Catálogo con los borradores aplicados, solo para la vista previa de administración. */
 export async function previewCatalog(focusId?: string) {
-  const { results } = await db().prepare("SELECT * FROM shop_products ORDER BY sort, id").all<Row>();
+  const [{ results }, cats] = await Promise.all([
+    db().prepare("SELECT * FROM shop_products ORDER BY sort, id").all<Row>(),
+    categoryMap(),
+  ]);
   return results
     .filter((r) => (r.visible === 1 || r.id === focusId) && (r.draft || r.published))
-    .map((r) => toPublic(r.id, parse(r.draft) || parse(r.published)!));
+    .map((r) => toPublic(r.id, parse(r.draft) || parse(r.published)!, cats));
 }
 
 export async function adminProducts() {
@@ -253,7 +294,7 @@ function slugify(name: string) {
   return (
     name
       .normalize("NFD")
-      .replace(/[̀-ͯ]/g, "")
+      .replace(/[\u0300-\u036f]/g, "")
       .toLowerCase()
       .replace(/[^a-z0-9]+/g, "-")
       .replace(/^-|-$/g, "")
@@ -270,7 +311,8 @@ async function getRow(id: string) {
 
 /** Crea o actualiza un producto. `publish` = publicar ya; si no, queda como borrador para previsualizar. */
 export async function saveProduct(actor: string, id: string | null, raw: Record<string, any>, publish: boolean, expectedUpdatedAt?: string) {
-  const data = validateProduct(raw);
+  const cats = await categoryMap();
+  const data = validateProduct(raw, cats);
   const json = JSON.stringify(data);
   const now = nowIso();
   if (!id) {
@@ -310,7 +352,7 @@ export async function productAction(actor: string, id: string, action: string, e
   switch (action) {
     case "publish": {
       if (!row.draft) throw new HttpError(400, "No hay cambios pendientes para publicar.");
-      validateProduct(JSON.parse(row.draft)); // revalida antes de publicar
+      validateProduct(JSON.parse(row.draft), await categoryMap()); // revalida antes de publicar
       await db()
         .prepare("UPDATE shop_products SET published = draft, draft = NULL, updated_at = ?, published_at = ?, updated_by = ? WHERE id = ?")
         .bind(now, now, actor, id)

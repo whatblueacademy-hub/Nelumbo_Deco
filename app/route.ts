@@ -1,5 +1,7 @@
 import { publicCatalog } from "@/lib/server/catalog";
+import { publicCategories } from "@/lib/server/categories";
 import { isMaintenanceMode } from "@/lib/server/core";
+import { publicGiftCards } from "@/lib/server/gift-cards";
 import { maintenancePage, renderStore } from "@/lib/server/pages";
 
 export const dynamic = "force-dynamic";
@@ -7,7 +9,12 @@ export const dynamic = "force-dynamic";
 export async function GET() {
   try {
     if (await isMaintenanceMode()) return maintenancePage();
-    return renderStore(await publicCatalog());
+    const [products, categories, giftCards] = await Promise.all([
+      publicCatalog(),
+      publicCategories(),
+      publicGiftCards(),
+    ]);
+    return renderStore(products, { categories, giftCards });
   } catch (error) {
     console.error(error);
     return new Response("Estamos preparando la colección. Volvé a intentar en unos minutos.", { status: 503 });

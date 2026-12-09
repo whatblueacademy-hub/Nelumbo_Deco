@@ -19,7 +19,7 @@
 </style></head><body>
 <title>Nelumbo Deco</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Nelumbo Deco — lámparas hechas a pedido. Recorré la colección y probá cada pieza en tu propio espacio con Nelumbo Estudio visual.">
+<meta name="description" content="Nelumbo Deco — lámparas, muebles y objetos de diseño. Recorré la colección y probá cada producto en tu propio espacio con Nelumbo Estudio visual.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..500&family=Jost:wght@300;400;500&family=DM+Mono:wght@400&display=swap">
@@ -641,9 +641,36 @@ form.pf{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px}
 .quick-shop{padding-block:80px;scroll-margin-top:84px;background:var(--paper)}
 .quick-head{display:flex;align-items:end;justify-content:space-between;gap:28px;margin-bottom:30px}
 .quick-head h2{font-size:clamp(2.8rem,5vw,5rem);margin:14px 0}.quick-head p{max-width:40ch;color:var(--muted);margin:0}
-.quick-filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:30px}
+.quick-filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
 .quick-filters button{min-height:44px;letter-spacing:.08em}
+.quick-subfilters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px;padding-left:2px}
+.quick-subfilters button{min-height:36px;padding:6px 14px;font-size:.76rem;letter-spacing:.08em}
 .quick-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 24px}
+/* Gift Card */
+.gc-sec{padding-block:80px;scroll-margin-top:84px;background:var(--ivory);border-top:1px solid var(--line)}
+.gc-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center}
+.gc-visual{position:relative;aspect-ratio:1.6/1;border-radius:18px;background:linear-gradient(135deg,#2E261F 0%,#443629 52%,#6F563D 100%);color:var(--ivory);padding:clamp(22px,3.2vw,38px);display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 28px 60px rgba(34,29,24,.18);overflow:hidden}
+.gc-visual::after{content:"";position:absolute;inset:12px;border:1px solid rgba(245,242,236,.18);border-radius:12px;pointer-events:none}
+.gc-vis-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.gc-vis-top img{height:24px;width:auto;filter:brightness(0) invert(1);opacity:.92}
+.gc-vis-tag{font-family:var(--f-mono);font-size:.66rem;letter-spacing:.22em;text-transform:uppercase;color:#DFCBB4}
+.gc-vis-amt{font-family:var(--f-display);font-size:clamp(2.4rem,4.6vw,3.8rem);line-height:1;letter-spacing:-.02em}
+.gc-vis-bot{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;font-size:.82rem;color:#DFCBB4}
+.gc-vis-bot b{display:block;color:var(--ivory);font-weight:400;font-size:.98rem}
+.gc-panel h2{font-size:clamp(2.2rem,4vw,3.6rem);margin:12px 0 12px}
+.gc-amounts{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 16px}
+.gc-amounts .chip{min-height:46px;padding:10px 18px;font-size:.86rem}
+.gc-fields{display:grid;gap:12px;margin:14px 0 20px}
+.gc-fields label{display:block;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.gc-fields input{width:100%;margin-top:6px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--paper);font:inherit;color:var(--ink)}
+.gc-actions{display:flex;flex-wrap:wrap;gap:10px}
+.gc-redeem{display:grid;gap:8px;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--paper);margin:6px 0}
+.gc-redeem-row{display:flex;gap:8px}
+.gc-redeem-row input{flex:1;min-width:0;text-transform:uppercase}
+.gc-redeem-row button{flex:0 0 auto;min-height:42px;padding:0 16px}
+.gc-badge{font-size:.84rem;color:#2F6B45;background:#E4EFE6;padding:8px 12px;border-radius:8px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.gc-badge button{border:0;background:none;text-decoration:underline;font-size:.8rem;color:inherit}
+@media(max-width:900px){.gc-grid{grid-template-columns:1fr;gap:28px}}
 .quick-card{display:flex;flex-direction:column;min-width:0}
 .quick-photo{border:0;background:#eee7dc;aspect-ratio:1.1;overflow:hidden;display:grid;place-items:center;width:100%;position:relative}
 .quick-photo img{height:82%;width:82%;object-fit:contain;transition:transform .6s ease}.quick-photo:hover img{transform:scale(1.04)}
@@ -666,7 +693,8 @@ form.pf{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px}
   <div class="wrap">
     <a class="mark" href="#inicio" data-scroll aria-label="Nelumbo Deco, inicio"><img src="/img/logo-h.png" alt="Nelumbo Deco"></a>
     <nav class="nav" aria-label="Principal">
-      <a href="#comprar" data-scroll>Colección</a>
+      <a href="#comprar" data-scroll>Productos</a>
+      <a href="#giftcard" data-scroll>Gift Card</a>
       <a href="#showroom" data-scroll>Showroom 3D</a>
       <a href="#studio" data-scroll>Estudio visual</a>
       <a href="#contacto" data-scroll>Contacto</a>
@@ -681,13 +709,14 @@ form.pf{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px}
 <div class="menu" id="menu" aria-hidden="true">
   <div class="wrap menu-top"><span class="mark"><img src="/img/logo-h.png" alt="Nelumbo Deco"></span><button class="link" id="menuClose">Cerrar</button></div>
   <ol class="wrap">
-    <li><a href="#comprar" data-scroll>Colección<span class="mono">01</span></a></li>
-    <li><a href="#showroom" data-scroll>Showroom 3D<span class="mono">02</span></a></li>
-    <li><a href="#arte" data-scroll>Inspiración<span class="mono">03</span></a></li>
-    <li><a href="#studio" data-scroll><em>Estudio visual</em><span class="mono">03</span></a></li>
-    <li><a href="#concierge" data-scroll>Asesoramiento<span class="mono">04</span></a></li>
-    <li><a href="#profesionales" data-scroll>Profesionales<span class="mono">05</span></a></li>
-    <li><a href="#contacto" data-scroll>Contacto<span class="mono">06</span></a></li>
+    <li><a href="#comprar" data-scroll>Productos<span class="mono">01</span></a></li>
+    <li><a href="#giftcard" data-scroll>Gift Card<span class="mono">02</span></a></li>
+    <li><a href="#showroom" data-scroll>Showroom 3D<span class="mono">03</span></a></li>
+    <li><a href="#arte" data-scroll>Inspiración<span class="mono">04</span></a></li>
+    <li><a href="#studio" data-scroll><em>Estudio visual</em><span class="mono">05</span></a></li>
+    <li><a href="#concierge" data-scroll>Asesoramiento<span class="mono">06</span></a></li>
+    <li><a href="#profesionales" data-scroll>Profesionales<span class="mono">07</span></a></li>
+    <li><a href="#contacto" data-scroll>Contacto<span class="mono">08</span></a></li>
   </ol>
   <div class="wrap menu-foot"><span>WhatsApp +54 9 11 5982-6889</span><a href="https://www.instagram.com/nelumbodeco/" target="_blank" rel="noopener">Instagram @nelumbodeco</a></div>
 </div>
@@ -717,17 +746,43 @@ form.pf{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px}
     </div>
   </div>
   <button class="cord" id="cord" aria-pressed="true" aria-label="Apagar la luz" data-c="Tirar"><span class="cord-line"></span><span class="cord-bead"></span><span class="cord-label" id="cordLabel">Tirá para apagar</span></button>
-  <div class="hero-cap"><span>N.º 01 — RINNA</span><button data-open="rinna">Ver pieza</button></div>
+  <div class="hero-cap"><span>N.º 01 — RINNA</span><button data-open="rinna">Ver producto</button></div>
 </section>
 
 <section class="quick-shop wrap" id="comprar" data-hdr="light" aria-labelledby="quickTitle">
- <div class="quick-head"><div><span class="eyebrow">La colección, a tu alcance</span><h2 class="display" id="quickTitle">Tu próxima <em>luz.</em></h2></div><p>Elegí una pieza, mirá sus detalles y consultá por WhatsApp. Sin formularios previos.</p></div>
- <div class="quick-filters" role="group" aria-label="Filtrar colección"><button class="chip" data-line="all" aria-pressed="true">Todas las piezas</button><button class="chip" data-line="handmade" aria-pressed="false">Tejido manual</button><button class="chip" data-line="3d" aria-pressed="false">Línea 3D</button></div>
+ <div class="quick-head"><div><span class="eyebrow">Nuestros productos, a tu alcance</span><h2 class="display" id="quickTitle">Tu próximo <em>producto.</em></h2></div><p>Elegí un producto, mirá sus detalles y consultá por WhatsApp o armá tu selección.</p></div>
+ <div class="quick-filters" id="catFilters" role="group" aria-label="Filtrar por categoría"></div>
+ <div class="quick-subfilters" id="subFilters" role="group" aria-label="Filtrar por subcategoría" hidden></div>
  <div class="quick-grid" id="quickGrid"></div><p id="quickCount" class="sr-only" aria-live="polite"></p>
 </section>
+<section class="gc-sec wrap" id="giftcard" data-hdr="light" aria-labelledby="gcTitle">
+ <div class="gc-grid">
+  <div class="gc-visual" aria-hidden="true">
+   <div class="gc-vis-top"><img src="/img/logo-h.png" alt=""><span class="gc-vis-tag">Gift Card Digital</span></div>
+   <div class="gc-vis-amt" id="gcVisAmt">$ 50.000</div>
+   <div class="gc-vis-bot"><div><span>Para</span><b id="gcVisTo">Quien elijas regalar</b></div><span>Válida en toda la tienda web</span></div>
+  </div>
+  <div class="gc-panel">
+   <span class="eyebrow" style="color:var(--bronze)">Regalá Nelumbo Deco</span>
+   <h2 class="display" id="gcTitle">Gift <em>Card.</em></h2>
+   <p class="lede" id="gcDesc">Regalá iluminación, muebles y deco para que elijan su producto favorito en la web.</p>
+   <div class="gc-amounts" id="gcAmounts" role="group" aria-label="Elegir monto de Gift Card"></div>
+   <div class="gc-fields">
+    <div id="gcCustomWrap" hidden><label for="gcCustomIn">Elegí el monto que quieras (ARS)<input id="gcCustomIn" inputmode="numeric" placeholder="Ej.: 75000"></label></div>
+    <div><label for="gcToIn">¿Para quién es? (opcional)<input id="gcToIn" maxlength="100" placeholder="Nombre de quien recibe el regalo"></label></div>
+    <div><label for="gcMsgIn">Dedicatoria (opcional)<input id="gcMsgIn" maxlength="300" placeholder="Un mensaje corto para acompañar tu regalo"></label></div>
+   </div>
+   <p class="co-err" id="gcErr" role="alert"></p>
+   <div class="gc-actions">
+    <button class="btn btn-solid" id="gcAddBtn" type="button"><span class="l">Agregar Gift Card a mi selección</span><span class="ar">→</span></button>
+    <a class="btn btn-ghost" id="gcWaBtn" href="https://api.whatsapp.com/send?phone=5491159826889" target="_top" rel="noopener"><span class="l">Consultar por WhatsApp</span></a>
+   </div>
+  </div>
+ </div>
+</section>
 <section class="delivery wrap" id="entregas" data-hdr="light" aria-labelledby="deliveryTitle">
- <h2 class="display" id="deliveryTitle">Hechas con tiempo. <em>Para durar.</em></h2>
- <div class="delivery-grid"><div><h3>Línea 3D · 7 a 10 días</h3><p>Si no hay stock en el momento, la fabricación demora entre 7 y 10 días, según el producto.</p></div><div><h3>Tejido manual · unos 10 días</h3><p>El plazo depende de la demanda. Consultanos si hay stock disponible para tu pieza.</p></div><div><h3>Modelos grandes · a pedido</h3><p>Los modelos de 50 a 80 cm se realizan a pedido. Coordinamos las características y el plazo de tu pieza.</p></div></div>
+ <h2 class="display" id="deliveryTitle">Hechos con tiempo. <em>Para durar.</em></h2>
+ <div class="delivery-grid"><div><h3>Línea 3D · 7 a 10 días</h3><p>Si no hay stock en el momento, la fabricación demora entre 7 y 10 días, según el producto.</p></div><div><h3>Tejido manual · unos 10 días</h3><p>El plazo depende de la demanda. Consultanos si hay stock disponible para tu producto.</p></div><div><h3>Modelos grandes · a pedido</h3><p>Los modelos de 50 a 80 cm se realizan a pedido. Coordinamos las características y el plazo de tu producto.</p></div></div>
  <p class="delivery-note">Estos son tiempos estimados de fabricación. El envío se coordina por separado según tu localidad.</p>
 </section>
 
@@ -738,10 +793,10 @@ form.pf{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px}
 <section class="manifesto wrap" data-hdr="light">
   <div class="man-grid">
     <span class="eyebrow man-label">Manifiesto</span>
-    <p class="man-text" id="manText">Hay piezas disponibles y otras que creamos para vos. <em>La medida, el color y el material</em> los elegís vos. Porque una lámpara no es un accesorio más: es lo que decide cómo se siente un espacio cuando cae la tarde.</p>
+    <p class="man-text" id="manText">Hay productos disponibles y otros que creamos para vos. <em>La medida, el color y el material</em> los elegís vos. Porque una lámpara no es un accesorio más: es lo que decide cómo se siente un espacio cuando cae la tarde.</p>
     <div class="facts">
-      <div class="fact"><span class="mono">01</span><b>Hecha a tu medida</b><span>Elegís medida, color y material entre una amplia variedad de modelos.</span></div>
-      <div class="fact"><span class="mono">02</span><b>Elegí sin vueltas</b><span>Encontrá tu pieza y consultanos en un toque.</span></div>
+      <div class="fact"><span class="mono">01</span><b>Hecho a tu medida</b><span>Elegís medida, color y material entre una amplia variedad de modelos.</span></div>
+      <div class="fact"><span class="mono">02</span><b>Elegí sin vueltas</b><span>Encontrá tu producto y consultanos en un toque.</span></div>
       <div class="fact"><span class="mono">03</span><b>Asesoramiento directo</b><span>El equipo de Nelumbo te responde por WhatsApp con la lista de precios.</span></div>
     </div>
   </div>
@@ -755,7 +810,7 @@ form.pf{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px}
         <div><span class="eyebrow" style="color:var(--bronze)">La colección</span></div>
         <h2 class="display">Objetos<br><em>de luz</em></h2>
         <div style="display:flex;flex-direction:column;gap:26px">
-          <p class="lede">Piezas fotografiadas tal cual son. Cada una se puede pedir en otra medida, color o material.</p>
+          <p class="lede">Productos fotografiados tal cual son. Cada uno se puede pedir en otra medida, color o material.</p>
           <span class="hint"><i></i>Desplazá para recorrer</span>
         </div>
       </div>
@@ -772,7 +827,7 @@ form.pf{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px}
   </div>
   <div class="sr-top wrap">
     <div><span class="eyebrow">Showroom 3D</span><h2 class="display">Recorré la colección <em>en 3D.</em></h2></div>
-    <p class="r">Deslizá para girar la sala. Cada pieza aparece con su fotografía original y se enciende al quedar al frente.</p>
+    <p class="r">Deslizá para girar la sala. Cada producto aparece con su fotografía original y se enciende al quedar al frente.</p>
   </div>
   <div class="sr-bot wrap">
     <div class="sr-info" id="srInfo">
@@ -780,13 +835,13 @@ form.pf{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px}
       <div class="sr-name" id="srName">RINNA</div>
       <div class="sr-cat" id="srCat">Lámpara colgante</div>
       <p class="sr-desc" id="srDesc"></p>
-      <div class="ctas"><button class="btn btn-solid" id="srOpen" style="color:var(--night)"><span class="l">Ver pieza</span><span class="ar">→</span></button><button class="btn btn-ghost" id="srTry" style="color:var(--on-night)"><span class="l">Probar en mi casa</span></button></div>
+      <div class="ctas"><button class="btn btn-solid" id="srOpen" style="color:var(--night)"><span class="l">Ver producto</span><span class="ar">→</span></button><button class="btn btn-ghost" id="srTry" style="color:var(--on-night)"><span class="l">Probar en mi casa</span></button></div>
     </div>
     <div class="sr-ctrls">
       <div class="sr-hint" aria-hidden="true"><svg width="34" height="14" viewBox="0 0 34 14" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M6 1L1 7l5 6M28 1l5 6-5 6M1 7h32"/></svg>Deslizá para girar</div>
-      <div class="sr-dots" id="srDots" role="tablist" aria-label="Piezas"></div>
+      <div class="sr-dots" id="srDots" role="tablist" aria-label="Productos"></div>
       <div class="sr-tgl"><button class="tbtn" id="srLight" aria-pressed="true">Luz encendida</button><button class="tbtn" id="srZoom" aria-pressed="false">Acercar</button><button class="tbtn" id="srAuto" aria-pressed="true">Giro automático</button></div>
-      <div class="sr-arrows"><button class="sr-arr" id="srPrev" aria-label="Pieza anterior"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M15 5l-7 7 7 7"/></svg></button><button class="sr-arr" id="srNext" aria-label="Pieza siguiente"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M9 5l7 7-7 7"/></svg></button></div>
+      <div class="sr-arrows"><button class="sr-arr" id="srPrev" aria-label="Producto anterior"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M15 5l-7 7 7 7"/></svg></button><button class="sr-arr" id="srNext" aria-label="Producto siguiente"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M9 5l7 7-7 7"/></svg></button></div>
     </div>
   </div>
 </section>
@@ -794,8 +849,8 @@ form.pf{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px}
 <!-- INDEX -->
 <section class="index night wrap" id="indice">
   <div class="idx-head">
-    <h2 class="display">Índice de <em>piezas</em></h2>
-    <p class="lede">Colgantes y veladores. Pasá por cada nombre para ver la pieza; tocalo para abrirla.</p>
+    <h2 class="display">Índice de <em>productos</em></h2>
+    <p class="lede">Todos nuestros productos. Pasá por cada nombre para ver el producto; tocalo para abrirlo.</p>
   </div>
   <ul class="idx-list" id="idxList"></ul>
   <div class="idx-float" id="idxFloat" aria-hidden="true"><div class="disc"></div><img id="idxImg" alt=""></div>
@@ -808,7 +863,7 @@ form.pf{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px}
       <div class="chap-txt">
         <span class="mono">Capítulo I — Atmósfera</span>
         <h2 class="display">La luz no ocupa espacio. <em>Lo transforma.</em></h2>
-        <p class="lede">Una sola pieza alcanza para cambiar cómo se siente un cuarto: la altura del techo, el color de las paredes, la calma.</p>
+        <p class="lede">Un solo producto alcanza para cambiar cómo se siente un cuarto: la altura del techo, el color de las paredes, la calma.</p>
       </div>
       <div class="chap-frame"><img style="object-position:50% 22%" src="/img/danna-dormitorio.jpg" alt="Lámpara Danna instalada en un dormitorio de tonos grises" loading="lazy"></div>
     </div>
@@ -816,7 +871,7 @@ form.pf{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px}
       <div class="chap-txt">
         <span class="mono">Capítulo II — Materialidad</span>
         <h2 class="display">La belleza está en <em>los detalles.</em></h2>
-        <p class="lede">Nudos, tramas y terminaciones que se aprecian de cerca. Así son las piezas reales, sin retoques de forma ni de color.</p>
+        <p class="lede">Nudos, tramas y terminaciones que se aprecian de cerca. Así son los productos reales, sin retoques de forma ni de color.</p>
       </div>
       <div class="chap-frame">
         <div class="mosaic">
@@ -831,7 +886,7 @@ form.pf{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px}
       <div class="chap-txt">
         <span class="mono">Capítulo III — Tu espacio</span>
         <h2 class="display">El próximo espacio que vamos a transformar <em>puede ser el tuyo.</em></h2>
-        <p class="lede">Subí una foto de tu ambiente y ubicá cualquier pieza de la colección para ver cómo quedaría.</p>
+        <p class="lede">Subí una foto de tu ambiente y ubicá cualquier producto de la colección para ver cómo quedaría.</p>
         <div class="ctas"><a class="btn btn-solid" href="#studio" data-scroll><span class="l">Descubrí cómo queda en tu casa</span><span class="ar">→</span></a></div>
       </div>
       <div class="chap-frame"><img style="object-position:50% 26%" src="/img/rinna.jpg" alt="Lámpara RINNA encendida sobre un sillón en un rincón de living" loading="lazy"></div>
@@ -862,7 +917,7 @@ form.pf{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px}
         <button class="chip" data-k="6000" data-i="100" aria-pressed="false">Día · 6000 K</button>
       </div>
       <p class="mood-copy" id="moodCopy"></p>
-      <p class="note">Simulación visual. La temperatura y la intensidad reales dependen de la lámpara (bombilla) que se instale en cada pieza; no todas las configuraciones son regulables.</p>
+      <p class="note">Simulación visual. La temperatura y la intensidad reales dependen de la lámpara (bombilla) que se instale en cada producto; no todas las configuraciones son regulables.</p>
     </div>
   </div>
 </section>
@@ -914,11 +969,11 @@ form.pf{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px}
           <div class="pane" data-pane="ai" role="tabpanel" hidden>
             <div class="ai-card">
               <b>Ubicación sugerida</b>
-              <p>Ubicá la pieza en una posición inicial según su tipo y ajustala a mano.</p>
+              <p>Ubicá el producto en una posición inicial según su tipo y ajustalo a mano.</p>
               <p class="ai-out" id="aiOut"></p>
               <button class="btn btn-solid" id="aiSuggest"><span class="l">Sugerir ubicación</span></button>
             </div>
-            <p class="note">El motor de fotorrealismo con IA, que genera sombras e iluminación, está preparado y pendiente de activación. Hoy la visualización combina tu foto con la fotografía real de la pieza, sin cambiar su diseño ni tu decoración.</p>
+            <p class="note">El motor de fotorrealismo con IA, que genera sombras e iluminación, está preparado y pendiente de activación. Hoy la visualización combina tu foto con la fotografía real del producto, sin cambiar su diseño ni tu decoración.</p>
           </div>
           <div class="side-foot">
             <button class="btn btn-solid" id="revealBtn"><span class="l">Ver visualización</span><span class="ar">→</span></button>
@@ -937,7 +992,7 @@ form.pf{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px}
           <span class="tag l glass">Antes</span><span class="tag r glass">Después</span>
           <input type="range" id="cmp" min="0" max="100" value="50" aria-label="Comparar antes y después">
         </div>
-        <div style="display:flex;justify-content:space-between;gap:12px;margin-top:12px;align-items:center;flex-wrap:wrap"><p class="status" id="resLabel">Visualización orientativa · composición con la foto real de la pieza</p><button class="link" id="zoomBtn" style="color:var(--on-night)">Ampliar</button></div>
+        <div style="display:flex;justify-content:space-between;gap:12px;margin-top:12px;align-items:center;flex-wrap:wrap"><p class="status" id="resLabel">Visualización orientativa · composición con la foto real del producto</p><button class="link" id="zoomBtn" style="color:var(--on-night)">Ampliar</button></div>
       </div>
       <div class="res-side">
         <span class="eyebrow" style="color:var(--bronze-hi)" id="resEyebrow"></span>
@@ -961,7 +1016,7 @@ form.pf{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px}
     <div class="cc-intro">
       <span class="eyebrow" style="color:var(--bronze)">Nelumbo Concierge</span>
       <h2 class="display">Tu asesor de <em>iluminación.</em></h2>
-      <p class="lede">Seis preguntas sobre tu espacio y te recomendamos piezas de la colección, con el porqué de cada una. Si preferís hablar con una persona, te pasamos con el equipo por WhatsApp.</p>
+      <p class="lede">Seis preguntas sobre tu espacio y te recomendamos productos de la colección, con el porqué de cada uno. Si preferís hablar con una persona, te pasamos con el equipo por WhatsApp.</p>
       <button class="link" id="ccRestart" style="align-self:flex-start">Empezar de nuevo</button>
     </div>
     <div class="chat">
@@ -983,7 +1038,7 @@ form.pf{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px}
       <div class="card">
         <span class="eyebrow" style="color:var(--bronze)">Arquitectos e interioristas</span>
         <h2 class="display">Diseñamos espacios extraordinarios, <em>juntos.</em></h2>
-        <p class="lede">Piezas a medida para proyectos de arquitectura, decoración e interiorismo: medidas, colores y materiales definidos para cada obra.</p>
+        <p class="lede">Productos a medida para proyectos de arquitectura, decoración e interiorismo: medidas, colores y materiales definidos para cada obra.</p>
         <form class="pf" id="proForm" novalidate>
           <div class="field"><label for="pfName">Nombre y estudio</label><input id="pfName" autocomplete="name"></div>
           <div class="field"><label for="pfMail">Email</label><input id="pfMail" type="email" autocomplete="email"></div>
@@ -1062,7 +1117,7 @@ form.pf{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px}
       <div class="field"><label for="coName">Nombre y apellido</label><input id="coName" name="name" autocomplete="name" maxlength="100" required></div>
       <div class="field"><label for="coPhone">WhatsApp o teléfono</label><input id="coPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="40" placeholder="11 5555-5555" required></div>
       <div class="field"><label for="coEmail">Email (opcional)</label><input id="coEmail" name="email" type="email" inputmode="email" autocomplete="email" maxlength="160"></div>
-      <fieldset class="co-choice"><legend>Entrega</legend>
+      <fieldset class="co-choice" id="coDeliveryWrap"><legend>Entrega</legend>
         <label><input type="radio" name="delivery" value="retiro" checked> Retiro</label>
         <label><input type="radio" name="delivery" value="envio"> Envío</label>
       </fieldset>
@@ -1070,6 +1125,11 @@ form.pf{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px}
         <div class="field"><label for="coAddress">Dirección</label><input id="coAddress" name="address" autocomplete="street-address" maxlength="200"></div>
         <div class="field"><label for="coCity">Localidad</label><input id="coCity" name="city" autocomplete="address-level2" maxlength="100"></div>
         <p class="co-note">El costo de envío se confirma según tu localidad.</p>
+      </div>
+      <div class="gc-redeem" id="coGcWrap">
+        <label for="coGcCode" style="font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)">¿Tenés una Gift Card? (opcional)</label>
+        <div class="gc-redeem-row"><input id="coGcCode" placeholder="Ej.: ND-GIFT-XXXXXX" maxlength="32"><button class="btn btn-ghost" type="button" id="coGcApply">Aplicar</button></div>
+        <div id="coGcStatus"></div>
       </div>
       <div class="field"><label for="coNotes">Notas (opcional)</label><textarea id="coNotes" name="notes" rows="2" maxlength="600"></textarea></div>
       <label class="co-check"><input type="checkbox" name="marketing" id="coMarketing"> Quiero recibir novedades de Nelumbo (opcional)</label>
@@ -1121,7 +1181,10 @@ const WA=ND.wa||"5491159826889", STORE=location.origin;
 const AI_RENDER_ENDPOINT=""; // Next.js /api/visualize — vacío = pendiente de activación
 
 /* Catálogo real (nelumbodeco.com.ar) */
-const P=__CATALOG__;if(!P.length){document.querySelectorAll("#studio,#showroom,#concierge").forEach(el=>el.hidden=true);document.querySelector("#hTrack").innerHTML="<p style=\"padding:60px\">La colección se está renovando. Consultanos por WhatsApp.</p>";document.querySelector("#cartBtn").onclick=()=>{window.location.href="https://api.whatsapp.com/send?phone=5491159826889"};return;}
+const P=__CATALOG__;
+const CATS=__CATEGORIES__;
+const GC=__GIFT_CARDS__;
+if(!P.length){document.querySelectorAll("#studio,#showroom,#concierge").forEach(el=>el.hidden=true);document.querySelector("#hTrack").innerHTML="<p style=\"padding:60px\">La colección se está renovando. Consultanos por WhatsApp.</p>";document.querySelector("#cartBtn").onclick=()=>{window.location.href="https://api.whatsapp.com/send?phone=5491159826889"};return;}
 const money=n=>new Intl.NumberFormat("es-AR",{style:"currency",currency:"ARS",maximumFractionDigits:2}).format(n);
 const vPrice=(p,v)=>{const x=p.variants[v];return x&&x.price!==undefined?x.price:p.price};
 function priceText(p,v){if(v!=null){const x=vPrice(p,v);return x==null?"Consultar precio":money(x)}const ps=p.variants.map((_,i)=>vPrice(p,i));if(ps.some(x=>x==null))return p.price==null?"Consultar precio":money(p.price);const mn=Math.min(...ps);return ps.every(x=>x===mn)?money(mn):"Desde "+money(mn)}
@@ -1146,14 +1209,74 @@ function leadTime(p){const lt=p.leadTime?` Fabricación estimada: ${p.leadTime}.
  return "A pedido. Consultá el tiempo de fabricación.";}
 function buyButtons(p,cls){let h="";if(isML(p))h+=`<a class="btn btn-solid ${cls||""}" href="${esc(payOf(p).url)}" target="_blank" rel="noopener" data-ml="${esc(p.id)}">Comprar en Mercado Libre ↗</a>`;if(isMP(p))h+=`<button class="btn btn-solid ${cls||""}" data-buy="${esc(p.id)}">Pagar con Mercado Pago</button>`;return h}
 function productMessage(p){return `Hola Nelumbo, me interesa ${p.name}. Quiero confirmar precio, medidas, stock y entrega. ${leadTime(p)}`;}
-function renderQuick(filter="all"){
- const items=P.filter(p=>filter==="all"||p.line===filter);
- $("#quickGrid").innerHTML=items.map(p=>`<article class="quick-card"><button class="quick-photo" data-open="${esc(p.id)}" aria-label="Ver detalles de ${esc(p.name)}"><img src="${esc(p.variants[0].cut)}" alt="${esc(p.name)}" loading="lazy"><span class="quick-tag">${p.line==="3d"?"Línea 3D":p.line==="handmade"?"Tejido manual":esc(p.catLabel)}</span></button><h3><button data-open="${esc(p.id)}">${esc(p.name)}</button></h3><p class="quick-price">${priceText(p)}</p><p class="quick-time">${esc(leadTime(p))}</p><div class="quick-actions">${buyButtons(p)}<a class="btn ${payOf(p)?"btn-ghost":"btn-solid"}" href="${waLink(productMessage(p))}" target="_top" rel="noopener">Consultar por WhatsApp →</a></div><div class="quick-more"><button data-open="${esc(p.id)}">Ver detalles y variantes</button><button data-add="${esc(p.id)}">Agregar a mi selección</button></div></article>`).join("")||"<p>No hay piezas en esta línea por el momento.</p>";
- $("#quickCount").textContent=`${items.length} piezas en la colección`;
+let selCat="all", selSub="all";
+function renderCatFilters(){
+ const cf=$("#catFilters"), sf=$("#subFilters");
+ if(!cf)return;
+ cf.innerHTML=`<button class="chip" data-cat="all" aria-pressed="${selCat==="all"}">Todos los productos</button>`+CATS.map(c=>`<button class="chip" data-cat="${esc(c.id)}" aria-pressed="${selCat===c.id}">${esc(c.name)}</button>`).join("");
+ $$("[data-cat]",cf).forEach(b=>b.onclick=()=>{selCat=b.dataset.cat;selSub="all";renderCatFilters();renderQuick();if(G)requestAnimationFrame(()=>ScrollTrigger.refresh())});
+ const cur=CATS.find(c=>c.id===selCat);
+ if(cur&&cur.subcategories&&cur.subcategories.length){
+  sf.hidden=false;
+  sf.innerHTML=`<button class="chip" data-sub="all" aria-pressed="${selSub==="all"}">Todos en ${esc(cur.name)}</button>`+cur.subcategories.map(s=>`<button class="chip" data-sub="${esc(s.id)}" aria-pressed="${selSub===s.id}">${esc(s.name)}</button>`).join("");
+  $$("[data-sub]",sf).forEach(b=>b.onclick=()=>{selSub=b.dataset.sub;renderCatFilters();renderQuick();if(G)requestAnimationFrame(()=>ScrollTrigger.refresh())});
+ }else{sf.hidden=true;sf.innerHTML=""}
+}
+function renderQuick(){
+ const items=P.filter(p=>(selCat==="all"||p.cat===selCat)&&(selSub==="all"||p.subcat===selSub));
+ $("#quickGrid").innerHTML=items.map(p=>`<article class="quick-card"><button class="quick-photo" data-open="${esc(p.id)}" aria-label="Ver detalles de ${esc(p.name)}"><img src="${esc(p.variants[0].cut)}" alt="${esc(p.name)}" loading="lazy"><span class="quick-tag">${esc(p.catLabel)}</span></button><h3><button data-open="${esc(p.id)}">${esc(p.name)}</button></h3><p class="quick-price">${priceText(p)}</p><p class="quick-time">${esc(leadTime(p))}</p><div class="quick-actions">${buyButtons(p)}<a class="btn ${payOf(p)?"btn-ghost":"btn-solid"}" href="${waLink(productMessage(p))}" target="_top" rel="noopener">Consultar por WhatsApp →</a></div><div class="quick-more"><button data-open="${esc(p.id)}">Ver detalles y variantes</button><button data-add="${esc(p.id)}">Agregar a mi selección</button></div></article>`).join("")||"<p>No hay productos en esta categoría por el momento.</p>";
+ $("#quickCount").textContent=`${items.length} productos en la colección`;
 }
 $("#collTotal").textContent=$("#srTotal").textContent=String(P.length).padStart(2,"0");
 if(ND.focus&&byId(ND.focus))setTimeout(()=>openProduct(ND.focus),1400);
-renderQuick();$$("[data-line]").forEach(b=>b.onclick=()=>{$$("[data-line]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));renderQuick(b.dataset.line);if(G)requestAnimationFrame(()=>ScrollTrigger.refresh())});
+renderCatFilters();renderQuick();
+
+/* Gift Card interactiva */
+(()=>{
+ const sec=$("#giftcard"), amts=$("#gcAmounts");
+ if(!sec||!amts)return;
+ const list=Array.isArray(GC.items)?GC.items:[];
+ if(!list.length&&!GC.allowCustom){sec.hidden=true;return}
+ let selGc=list[0]?list[0].id:"custom";
+ const parseCustom=()=>{const raw=($("#gcCustomIn").value||"").replace(/\D/g,"");return raw?Number(raw)*100:0};
+ function updateGcUi(){
+  amts.innerHTML=list.map(g=>`<button class="chip" type="button" data-gc="${esc(g.id)}" aria-pressed="${selGc===g.id}">${money(g.amount)}</button>`).join("")+
+   (GC.allowCustom?`<button class="chip" type="button" data-gc="custom" aria-pressed="${selGc==="custom"}">Otro monto</button>`:"");
+  $$("[data-gc]",amts).forEach(b=>b.onclick=()=>{selGc=b.dataset.gc;$("#gcErr").textContent="";updateGcUi();if(selGc==="custom")$("#gcCustomIn").focus()});
+  const isCustom=selGc==="custom";
+  $("#gcCustomWrap").hidden=!isCustom;
+  const item=list.find(g=>g.id===selGc);
+  const cents=isCustom?parseCustom():(item?item.amountCents:0);
+  $("#gcVisAmt").textContent=cents?money(cents/100):"Elegí el monto";
+  if(item&&item.description)$("#gcDesc").textContent=item.description;
+  const to=($("#gcToIn").value||"").trim();
+  $("#gcVisTo").textContent=to||"Quien elijas regalar";
+  $("#gcWaBtn").href=waLink(`Hola Nelumbo, quiero regalar una Gift Card${cents?" de "+money(cents/100):""}${to?" para "+to:""}. ¿Cómo la coordino?`);
+ }
+ $("#gcCustomIn").oninput=updateGcUi;
+ $("#gcToIn").oninput=updateGcUi;
+ $("#gcAddBtn").onclick=()=>{
+  $("#gcErr").textContent="";
+  const isCustom=selGc==="custom";
+  const item=list.find(g=>g.id===selGc);
+  const cents=isCustom?parseCustom():(item?item.amountCents:0);
+  const minC=GC.minCustomCents||500000;
+  if(!cents||(isCustom&&cents<minC)){$("#gcErr").textContent=`Ingresá un monto de al menos ${money(minC/100)}.`;return}
+  const recipient=($("#gcToIn").value||"").trim().slice(0,100);
+  const message=($("#gcMsgIn").value||"").trim().slice(0,300);
+  addGiftCardToCart({
+   giftCardId:isCustom?null:item.id,
+   title:isCustom?`Gift Card ${money(cents/100)}`:item.title,
+   amountCents:cents,
+   recipient,
+   message,
+  });
+  $("#gcToIn").value="";$("#gcMsgIn").value="";if(isCustom)$("#gcCustomIn").value="";
+  updateGcUi();
+  showStep("stepCart");openOv(cartOv);
+ };
+ updateGcUi();
+})();
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 function track(ev,data={}){try{(window.dataLayer=window.dataLayer||[]).push({event:ev,...data});if(window.fbq)window.fbq("trackCustom",ev,data)}catch(e){}}
 let tt;function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),2600)}
@@ -1244,12 +1367,12 @@ const panelHTML=P.map((p,i)=>`
    <div class="panel-txt">
      <div><span class="eyebrow cat">${esc(p.catLabel)}</span><h3>${esc(sn(p))}</h3><p>${esc(p.desc)}</p><p class="product-price">${priceText(p)}</p>
        ${hasVar(p)?`<div class="swatches">${p.variants.map((v,k)=>`<button class="sw" data-sw="${p.id}" data-v="${k}" aria-pressed="${k===0}">${esc(v.name)}</button>`).join("")}</div>`:""}
-       <div class="ctas"><button class="btn btn-solid" data-open="${p.id}"><span class="l">Explorar pieza</span><span class="ar">→</span></button><button class="btn btn-ghost" data-try="${p.id}"><span class="l">Ver en mi casa</span></button></div>
+       <div class="ctas"><button class="btn btn-solid" data-open="${p.id}"><span class="l">Explorar producto</span><span class="ar">→</span></button><button class="btn btn-ghost" data-try="${p.id}"><span class="l">Ver en mi casa</span></button></div>
      </div>
-     <button class="ctx" data-open="${p.id}" data-c="Ver"><img src="${p.photos[p.photos.length>1?1:0]}" alt="" loading="lazy"><span>En contexto<b>${p.photos.length>1?"Instalada en un ambiente":"Fotografía de la pieza encendida"}</b></span></button>
+     <button class="ctx" data-open="${p.id}" data-c="Ver"><img src="${p.photos[p.photos.length>1?1:0]}" alt="" loading="lazy"><span>En contexto<b>${p.photos.length>1?"Instalado en un ambiente":"Fotografía del producto"}</b></span></button>
    </div>
  </article>`).join("")+`
- <div class="end-panel"><span class="eyebrow" style="color:var(--bronze-hi)">Siguiente paso</span><h3>¿Cómo quedaría <em>en tu casa?</em></h3><div style="display:flex;flex-direction:column;gap:20px"><p class="lede">Subí una foto de tu espacio y probá cualquiera de estas piezas.</p><div class="ctas"><a class="btn btn-solid" href="#studio" data-scroll><span class="l">Abrir Estudio visual</span><span class="ar">→</span></a></div></div></div>`;
+ <div class="end-panel"><span class="eyebrow" style="color:var(--bronze-hi)">Siguiente paso</span><h3>¿Cómo quedaría <em>en tu casa?</em></h3><div style="display:flex;flex-direction:column;gap:20px"><p class="lede">Subí una foto de tu espacio y probá cualquiera de estos productos.</p><div class="ctas"><a class="btn btn-solid" href="#studio" data-scroll><span class="l">Abrir Estudio visual</span><span class="ar">→</span></a></div></div></div>`;
 track_.insertAdjacentHTML("beforeend",panelHTML);rollify(track_);
 document.addEventListener("click",e=>{const s=e.target.closest("[data-sw]");if(!s)return;e.stopPropagation();const p=byId(s.dataset.sw),v=+s.dataset.v;const panel=s.closest(".panel");$$("[data-sw]",panel).forEach(b=>b.setAttribute("aria-pressed",b===s));const img=$(".obj",panel);
  const swap=()=>{img.src=p.variants[v].cut};if(anim){gsap.to(img,{opacity:0,y:10,duration:.3,onComplete:()=>{swap();img.onload=()=>gsap.to(img,{opacity:1,y:0,duration:.6,ease:"expo.out"});if(img.complete)gsap.to(img,{opacity:1,y:0,duration:.6})}})}else swap();panel.dataset.v=v});
@@ -1383,53 +1506,84 @@ $("#pdTry").onclick=()=>{closeProduct();selectLamp(cur_.id,cur_.v);setTimeout(()
 /* ═══════ Cart ═══════ */
 let cart=store.get("nelumbo-cart",[]);const cartOv=$("#cartOv");
 function saveCart(){store.set("nelumbo-cart",cart);renderCart()}
-function addToCart(id,v=0,fromImg){const ex=cart.find(c=>c.id===id&&c.v===v);if(ex)ex.qty=Math.min(99,ex.qty+1);else cart.push({id,v,qty:1});saveCart();toast(`${sn(byId(id))} agregada a tu selección`);track("add_to_cart",{item_id:id});
+function addToCart(id,v=0,fromImg){const ex=cart.find(c=>c.kind!=="gift_card"&&c.id===id&&c.v===v);if(ex)ex.qty=Math.min(99,ex.qty+1);else cart.push({id,v,qty:1});saveCart();toast(`${sn(byId(id))} agregado a tu selección`);track("add_to_cart",{item_id:id});
  if(fromImg&&anim){const r=fromImg.getBoundingClientRect(),t=$("#cartCount").getBoundingClientRect();const f=document.createElement("img");f.src=byId(id).variants[v].cut;f.className="fly";f.style.objectFit="contain";Object.assign(f.style,{left:r.left+r.width/2-50+"px",top:r.top+r.height/2-60+"px",width:"100px",height:"120px"});document.body.appendChild(f);
   gsap.to(f,{left:t.left-10,top:t.top-14,width:30,height:36,opacity:.3,duration:1,ease:"power3.inOut",onComplete:()=>{f.remove();gsap.fromTo("#cartCount",{scale:1.6},{scale:1,duration:.7,ease:"back.out(3)"})}})}}
-function cartLine(c){const p=byId(c.id);const u=vPrice(p,c.v);return {p,va:p.variants[c.v],u,line:u==null?null:Math.round(u*100)*c.qty}}
-function sumBlock(lines,delivery){const known=lines.filter(l=>l.line!=null).reduce((n,l)=>n+l.line,0);const pend=lines.some(l=>l.line==null);
- const ship=delivery==="retiro"?0:null;const total=!pend&&ship!=null?known+ship:null;
- return `<dl class="co-tot"><dt>Subtotal</dt><dd>${pend?(known?money(known/100)+" + a confirmar":"A confirmar"):money(known/100)}</dd>${delivery?`<dt>${delivery==="retiro"?"Retiro":"Envío"}</dt><dd>${delivery==="retiro"?"Sin cargo":"A confirmar"}</dd>`:""}<dt class="t">Total</dt><dd class="t">${total!=null?money(total/100):"A confirmar"}</dd></dl>${total==null?`<p class="co-note">No es un total final: ${pend?"hay precios":""}${pend&&ship==null?" y ":""}${ship==null?"el costo de envío":""} ${pend&&ship==null?"están":"está"} a confirmar. Te pasamos el importe exacto antes de cobrar.</p>`:""}`}
-function renderCart(){cart=cart.filter(c=>byId(c.id)&&!byId(c.id)._gone&&byId(c.id).variants[c.v]&&Number.isInteger(c.qty)&&c.qty>0);$("#cartCount").textContent=cart.reduce((a,c)=>a+c.qty,0);const L=$("#cartList");$("#toCheckout").disabled=!cart.length;
- if(!cart.length){L.innerHTML=`<p class="cart-empty">Todavía no elegiste piezas. Empezá por la colección.</p>`;$("#cartSum").innerHTML="";$("#cartWa").href=waLink("Hola Nelumbo, quiero hacer una consulta.");return}
- L.innerHTML=cart.map((c,i)=>{const p=byId(c.id),va=p.variants[c.v];return `<div class="ci"><div class="rph"><img src="${esc(va.cut)}" alt=""></div><div><b>${esc(p.name)}</b><small>${hasVar(p)?esc(va.name)+" · ":""}${priceText(p,c.v)}</small></div><div class="qty"><button aria-label="Quitar uno" data-q="${i}" data-d="-1">−</button><span>${c.qty}</span><button aria-label="Sumar uno" data-q="${i}" data-d="1">+</button></div></div>`}).join("");
+function addGiftCardToCart(g){const ex=cart.find(c=>c.kind==="gift_card"&&c.giftCardId===g.giftCardId&&c.amountCents===g.amountCents&&(c.recipient||"")===(g.recipient||"")&&(c.message||"")===(g.message||""));if(ex)ex.qty=Math.min(99,ex.qty+1);else cart.push({kind:"gift_card",giftCardId:g.giftCardId,title:g.title,amountCents:g.amountCents,recipient:g.recipient||"",message:g.message||"",qty:1});saveCart();toast(`${g.title} agregada a tu selección`);track("add_to_cart",{item_id:g.giftCardId||"gift_card_custom"})}
+function cartLine(c){
+ if(c.kind==="gift_card"){const u=c.amountCents/100;const details=[c.recipient&&"Para: "+c.recipient,c.message&&"“"+c.message+"”"].filter(Boolean).join(" · ");return {isGc:true,p:{name:c.title},va:{name:details||"Gift Card digital",cut:"/img/logo-h.png"},u,line:c.amountCents*c.qty}}
+ const p=byId(c.id);const u=vPrice(p,c.v);return {isGc:false,p,va:p.variants[c.v],u,line:u==null?null:Math.round(u*100)*c.qty}
+}
+function sumBlock(lines,delivery,gc){const known=lines.filter(l=>l.line!=null).reduce((n,l)=>n+l.line,0);const pend=lines.some(l=>l.line==null);
+ const onlyGc=lines.length>0&&lines.every(l=>l.isGc);
+ const ship=onlyGc||delivery==="retiro"?0:null;
+ const disc=!pend&&gc?Math.min(gc.remainingCents,known):0;
+ const total=!pend&&ship!=null?Math.max(0,known+ship-disc):null;
+ return `<dl class="co-tot"><dt>Subtotal</dt><dd>${pend?(known?money(known/100)+" + a confirmar":"A confirmar"):money(known/100)}</dd>${delivery&&!onlyGc?`<dt>${delivery==="retiro"?"Retiro":"Envío"}</dt><dd>${delivery==="retiro"?"Sin cargo":"A confirmar"}</dd>`:""}${gc?`<dt>Gift Card (${esc(gc.code)})</dt><dd>${pend?"A aplicar ("+money(gc.remainingCents/100)+")":"− "+money(disc/100)}</dd>`:""}<dt class="t">Total</dt><dd class="t">${total!=null?money(total/100):"A confirmar"}</dd></dl>${total==null?`<p class="co-note">No es un total final: ${pend?"hay precios":""}${pend&&ship==null?" y ":""}${ship==null?"el costo de envío":""} ${pend&&ship==null?"están":"está"} a confirmar. Te pasamos el importe exacto antes de cobrar.</p>`:""}`}
+function renderCart(){cart=cart.filter(c=>c.kind==="gift_card"?(Number.isInteger(c.qty)&&c.qty>0&&c.amountCents>0):(byId(c.id)&&!byId(c.id)._gone&&byId(c.id).variants[c.v]&&Number.isInteger(c.qty)&&c.qty>0));$("#cartCount").textContent=cart.reduce((a,c)=>a+c.qty,0);const L=$("#cartList");$("#toCheckout").disabled=!cart.length;
+ if(!cart.length){L.innerHTML=`<p class="cart-empty">Todavía no elegiste productos. Empezá por la colección.</p>`;$("#cartSum").innerHTML="";$("#cartWa").href=waLink("Hola Nelumbo, quiero hacer una consulta.");return}
+ L.innerHTML=cart.map((c,i)=>{
+  if(c.kind==="gift_card"){const sub=[c.recipient&&"Para: "+c.recipient,money(c.amountCents/100)].filter(Boolean).join(" · ");return `<div class="ci"><div class="rph" style="background:#2E261F;color:#F5F2EC;display:grid;place-items:center;font-family:var(--f-display);font-size:.82rem">GIFT</div><div><b>${esc(c.title)}</b><small>${esc(sub)}</small></div><div class="qty"><button aria-label="Quitar uno" data-q="${i}" data-d="-1">−</button><span>${c.qty}</span><button aria-label="Sumar uno" data-q="${i}" data-d="1">+</button></div></div>`}
+  const p=byId(c.id),va=p.variants[c.v];return `<div class="ci"><div class="rph"><img src="${esc(va.cut)}" alt=""></div><div><b>${esc(p.name)}</b><small>${hasVar(p)?esc(va.name)+" · ":""}${priceText(p,c.v)}</small></div><div class="qty"><button aria-label="Quitar uno" data-q="${i}" data-d="-1">−</button><span>${c.qty}</span><button aria-label="Sumar uno" data-q="${i}" data-d="1">+</button></div></div>`}).join("");
  $$("[data-q]",L).forEach(b=>b.onclick=()=>{const c=cart[+b.dataset.q];c.qty=Math.min(99,c.qty+(+b.dataset.d));if(c.qty<1)cart.splice(+b.dataset.q,1);saveCart()});
- $("#cartSum").innerHTML=sumBlock(cart.map(cartLine),null);
- $("#cartWa").href=waLink(`Hola Nelumbo, quiero cotizar esta selección:\n${cart.map(c=>{const p=byId(c.id);return `• ${c.qty} × ${p.name}${hasVar(p)?" ("+p.variants[c.v].name+")":""}`}).join("\n")}\n¿Me pasan precios y medidas disponibles?`)}
+ $("#cartSum").innerHTML=sumBlock(cart.map(cartLine),null,null);
+ $("#cartWa").href=waLink(`Hola Nelumbo, quiero cotizar esta selección:\n${cart.map(c=>c.kind==="gift_card"?`• ${c.qty} × ${c.title}${c.recipient?" (para "+c.recipient+")":""}`:`• ${c.qty} × ${byId(c.id).name}${hasVar(byId(c.id))?" ("+byId(c.id).variants[c.v].name+")":""}`).join("\n")}\n¿Me pasan precios y disponibilidad?`)}
 renderCart();
 /* ── Checkout: registro del pedido antes de pagar ── */
-const CO={mode:"cart",items:[],data:null,busy:false};
+const CO={mode:"cart",items:[],data:null,gc:null,busy:false};
 function coItems(){return CO.mode==="cart"?cart:CO.items}
+function renderGcBadge(){const st=$("#coGcStatus");if(!st)return;if(!CO.gc){st.innerHTML="";return}st.innerHTML=`<div class="gc-badge"><span>Gift Card <b>${esc(CO.gc.code)}</b> · Saldo ${money(CO.gc.remainingCents/100)}</span><button type="button" id="coGcDel">Quitar</button></div>`;$("#coGcDel").onclick=()=>{CO.gc=null;$("#coGcCode").value="";renderGcBadge()}}
+if($("#coGcApply"))$("#coGcApply").onclick=async()=>{
+ const code=($("#coGcCode").value||"").trim().toUpperCase(), st=$("#coGcStatus");
+ if(!code){st.innerHTML=`<p class="co-err">Ingresá un código de Gift Card.</p>`;return}
+ st.innerHTML=`<p class="co-note">Validando código…</p>`;
+ try{const r=await fetch("/api/gift-cards/validate?code="+encodeURIComponent(code));const d=await r.json();if(!r.ok)throw Error(d.error||"Código inválido");CO.gc=d;renderGcBadge()}
+ catch(er){CO.gc=null;st.innerHTML=`<p class="co-err">${esc(er.message)}</p>`}
+};
 function showStep(id){["stepCart","stepForm","stepReview","stepDone"].forEach(x=>$("#"+x).hidden=x!==id);$("#cartTitle").textContent=id==="stepCart"?"Mi selección":id==="stepDone"?"Pedido registrado":"Tu pedido";const sc=$("#"+id);if(sc)sc.scrollTop=0}
-function startCheckout(mode,items){CO.mode=mode;CO.items=items||[];if(!coItems().length)return;$("#coKicker").textContent=mode==="mp"?"Pagás con Mercado Pago después de registrar tu pedido. El enlace cobra 1 unidad, con retiro.":"Completá tus datos para registrar el pedido.";$("#coErr").textContent="";showStep("stepForm");if(!cartOv.classList.contains("open"))openOv(cartOv);setTimeout(()=>$("#coName").focus({preventScroll:true}),350);track("begin_checkout",{mode})}
+function startCheckout(mode,items){CO.mode=mode;CO.items=items||[];if(!coItems().length)return;
+ const onlyGc=coItems().every(c=>c.kind==="gift_card");
+ if(onlyGc){CO.gc=null;renderGcBadge()}
+ $("#coDeliveryWrap").hidden=onlyGc;
+ $("#coGcWrap").hidden=onlyGc;
+ if(onlyGc){const r=$('#stepForm [value="retiro"]');if(r)r.checked=true;$("#coShip").hidden=true}
+ $("#coKicker").textContent=onlyGc?"Completá tus datos para registrar tu Gift Card. Te enviamos el código digital por WhatsApp una vez confirmado el pago.":mode==="mp"?"Pagás con Mercado Pago después de registrar tu pedido. El enlace cobra 1 unidad, con retiro.":"Completá tus datos para registrar el pedido.";
+ $("#coErr").textContent="";showStep("stepForm");if(!cartOv.classList.contains("open"))openOv(cartOv);setTimeout(()=>$("#coName").focus({preventScroll:true}),350);track("begin_checkout",{mode})}
 $("#toCheckout").onclick=()=>startCheckout("cart");
 $$(".co-back").forEach(b=>b.onclick=()=>showStep(b.dataset.step==="form"?"stepForm":CO.mode==="cart"?"stepCart":(closeOv(cartOv),"stepCart")));
 $$('#stepForm [name="delivery"]').forEach(r=>r.onchange=()=>{const envio=$('#stepForm [name="delivery"]:checked').value==="envio";$("#coShip").hidden=!envio;if(envio&&CO.mode==="mp")$("#coKicker").textContent="Con envío, te confirmamos el costo y te enviamos un enlace de pago por el total por WhatsApp."});
 function phoneOk(v){const d=v.replace(/\D/g,"");return d.length>=8&&d.length<=15}
 $("#stepForm").onsubmit=e=>{e.preventDefault();const f=new FormData(e.target),d=Object.fromEntries(f);d.marketing=$("#coMarketing").checked;const err=$("#coErr");
+ const onlyGc=coItems().every(c=>c.kind==="gift_card");if(onlyGc)d.delivery="retiro";
  const bad=(m,el)=>{err.textContent=m;if(el)el.focus();return false};
  if((d.name||"").trim().length<2)return bad("Ingresá tu nombre y apellido.",$("#coName"));
  if(!phoneOk(d.phone||""))return bad("Ingresá un WhatsApp o teléfono con código de área.",$("#coPhone"));
  if(d.email&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email.trim()))return bad("El email no parece válido.",$("#coEmail"));
  if(d.delivery==="envio"&&((d.address||"").trim().length<4||(d.city||"").trim().length<2))return bad("Para el envío, completá dirección y localidad.",$("#coAddress"));
  err.textContent="";CO.data=d;renderReview();showStep("stepReview")};
-function renderReview(){const d=CO.data,lines=coItems().map(c=>({...cartLine(c),qty:c.qty}));
- $("#coReview").innerHTML=`<ul class="co-items">${lines.map(l=>`<li><span>${l.qty} × ${esc(l.p.name)}${hasVar(l.p)||l.va.name!=="Como en la foto"?`<small>${esc(l.va.name)}${[l.va.color,l.va.size,l.va.material].filter(Boolean).map(x=>" · "+esc(x)).join("")}</small>`:""}<small>${l.u==null?"Precio a confirmar":money(l.u)+" c/u"}</small></span><b>${l.line==null?"A confirmar":money(l.line/100)}</b></li>`).join("")}</ul>${sumBlock(lines,d.delivery)}
- <dl class="co-data"><dt>Nombre</dt><dd>${esc(d.name)}</dd><dt>WhatsApp</dt><dd>${esc(d.phone)}</dd>${d.email?`<dt>Email</dt><dd>${esc(d.email)}</dd>`:""}<dt>Entrega</dt><dd>${d.delivery==="envio"?"Envío a "+esc(d.address)+", "+esc(d.city):"Retiro"}</dd>${d.notes?`<dt>Notas</dt><dd>${esc(d.notes)}</dd>`:""}</dl>`;$("#coErr2").textContent=""}
-async function refreshCatalog(){try{const r=await fetch("/api/products",{cache:"no-store"});const d=await r.json();const ids=new Set(d.products.map(n=>n.id));d.products.forEach(n=>{const p=byId(n.id);if(p)Object.assign(p,n)});P.forEach(p=>{if(!ids.has(p.id))p._gone=true});CO.items=CO.items.filter(c=>byId(c.id)&&!byId(c.id)._gone);renderCart();if(CO.data)renderReview()}catch(e){}}
+function renderReview(){const d=CO.data,lines=coItems().map(c=>({...cartLine(c),qty:c.qty})),onlyGc=lines.every(l=>l.isGc);
+ $("#coReview").innerHTML=`<ul class="co-items">${lines.map(l=>`<li><span>${l.qty} × ${esc(l.p.name)}${l.isGc||hasVar(l.p)||l.va.name!=="Como en la foto"?`<small>${esc(l.va.name)}${[l.va.color,l.va.size,l.va.material].filter(Boolean).map(x=>" · "+esc(x)).join("")}</small>`:""}<small>${l.u==null?"Precio a confirmar":money(l.u)+" c/u"}</small></span><b>${l.line==null?"A confirmar":money(l.line/100)}</b></li>`).join("")}</ul>${sumBlock(lines,d.delivery,CO.gc)}
+ <dl class="co-data"><dt>Nombre</dt><dd>${esc(d.name)}</dd><dt>WhatsApp</dt><dd>${esc(d.phone)}</dd>${d.email?`<dt>Email</dt><dd>${esc(d.email)}</dd>`:""}<dt>Entrega</dt><dd>${onlyGc?"Digital (WhatsApp / Email)":d.delivery==="envio"?"Envío a "+esc(d.address)+", "+esc(d.city):"Retiro"}</dd>${d.notes?`<dt>Notas</dt><dd>${esc(d.notes)}</dd>`:""}</dl>`;$("#coErr2").textContent=""}
+async function refreshCatalog(){try{const r=await fetch("/api/products",{cache:"no-store"});const d=await r.json();const ids=new Set(d.products.map(n=>n.id));d.products.forEach(n=>{const p=byId(n.id);if(p)Object.assign(p,n)});P.forEach(p=>{if(!ids.has(p.id))p._gone=true});CO.items=CO.items.filter(c=>c.kind==="gift_card"||(byId(c.id)&&!byId(c.id)._gone));renderCart();if(CO.data)renderReview()}catch(e){}}
 function orderKey(payload){const sig=JSON.stringify(payload);try{const prev=JSON.parse(sessionStorage.getItem("nd-order")||"null");if(prev&&prev.sig===sig)return prev.key;const key=crypto.randomUUID();sessionStorage.setItem("nd-order",JSON.stringify({sig,key}));return key}catch(e){return crypto.randomUUID()}}
 $("#coConfirm").onclick=async()=>{if(CO.busy)return;if(ND.preview){$("#coErr2").textContent="Vista previa: los pedidos no se registran desde acá.";return}
- const btn=$("#coConfirm"),err=$("#coErr2"),items=coItems().map(c=>({id:c.id,v:c.v,qty:c.qty})),seen={};coItems().forEach(c=>{const u=vPrice(byId(c.id),c.v);seen[c.id+":"+c.v]=u==null?null:Math.round(u*100)});
- const payload={...CO.data,items,seen};const key=orderKey(payload);CO.busy=true;btn.disabled=true;btn.querySelector(".l").textContent="Registrando…";err.textContent="";
+ const btn=$("#coConfirm"),err=$("#coErr2"),seen={};
+ const items=coItems().map(c=>{
+  if(c.kind==="gift_card")return {kind:"gift_card",giftCardId:c.giftCardId||null,customAmountCents:c.giftCardId?null:c.amountCents,qty:c.qty,recipient:c.recipient||"",message:c.message||""};
+  const u=vPrice(byId(c.id),c.v);seen[c.id+":"+c.v]=u==null?null:Math.round(u*100);
+  return {id:c.id,v:c.v,qty:c.qty};
+ });
+ const payload={...CO.data,items,seen,...(CO.gc?{giftCardCode:CO.gc.code}:{})};const key=orderKey(payload);CO.busy=true;btn.disabled=true;btn.querySelector(".l").textContent="Registrando…";err.textContent="";
  try{let r,d;for(let attempt=0;attempt<3;attempt++){try{r=await fetch("/api/orders",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({...payload,key})});d=await r.json();break}catch(netErr){if(attempt===2)throw Error("Sin conexión. Revisá tu internet y volvé a tocar Confirmar: no se duplicará el pedido.");await new Promise(res=>setTimeout(res,800*(attempt+1)))}}
   if(!r.ok){if(d&&d.refresh)await refreshCatalog();throw Error(d&&d.error||"No pudimos registrar el pedido.")}
-  try{sessionStorage.removeItem("nd-order")}catch(e){}if(CO.mode==="cart"){cart=[];saveCart()}renderDone(d);showStep("stepDone");track("order_registered",{order:d.number})}
+  try{sessionStorage.removeItem("nd-order")}catch(e){}if(CO.mode==="cart"){cart=[];saveCart()}CO.gc=null;renderGcBadge();renderDone(d);showStep("stepDone");track("order_registered",{order:d.number})}
  catch(e2){err.textContent=e2.message}finally{CO.busy=false;btn.disabled=false;btn.querySelector(".l").textContent="Confirmar pedido"}};
 function renderDone(o){const st=`${location.origin}/pedido/${o.number}?t=${o.token}`;const lines=o.items.map(i=>`• ${i.qty} × ${i.product_name}${i.variant_name?" ("+i.variant_name+")":""} — ${i.line_total_cents==null?"a confirmar":money(i.line_total_cents/100)}`).join("\n");
- const msg=`Hola Nelumbo, registré el pedido ${o.number}.\n${lines}\nEntrega: ${o.delivery==="envio"?"envío a "+(o.city||""):"retiro"}\nTotal: ${o.totalCents==null?"a confirmar":money(o.totalCents/100)}\nQuiero confirmar disponibilidad, pago y entrega.\nEstado del pedido: ${st}`;
+ const gcLine=o.giftCardCode?`\nGift Card aplicada: ${o.giftCardCode}${o.giftCardDiscountCents?" (− "+money(o.giftCardDiscountCents/100)+")":""}`:"";
+ const msg=`Hola Nelumbo, registré el pedido ${o.number}.\n${lines}${gcLine}\nEntrega: ${o.delivery==="envio"?"envío a "+(o.city||""):"retiro"}\nTotal: ${o.totalCents==null?"a confirmar":money(o.totalCents/100)}\nQuiero confirmar disponibilidad, pago y entrega.\nEstado del pedido: ${st}`;
  const pay=o.directPayment?`<a class="btn btn-solid" href="${esc(o.directPayment.url)}" target="_blank" rel="noopener">${o.directPayment.kind==="mercadolibre"?"Comprar en Mercado Libre":"Pagar con Mercado Pago"} ↗</a><p class="co-note">Abrir el enlace no confirma el pago: lo verificamos en nuestra cuenta y actualizamos el estado de tu pedido.</p>`:"";
- $("#coDone").innerHTML=`<span class="eyebrow" style="color:var(--bronze)">Pedido registrado</span><h3 class="co-num">${esc(o.number)}</h3><p class="co-state">Estado: <b>Pendiente</b> · Pago: <b>pendiente</b></p>
- <ol class="co-next"><li>Revisamos disponibilidad, medidas y plazo.</li><li>Te escribimos por WhatsApp para confirmar${o.totalCents==null?" el importe final":""} y la forma de pago.</li><li>Coordinamos ${o.delivery==="envio"?"el envío":"el retiro"}.</li></ol>
+ $("#coDone").innerHTML=`<span class="eyebrow" style="color:var(--bronze)">Pedido registrado</span><h3 class="co-num">${esc(o.number)}</h3><p class="co-state">Estado: <b>Pendiente</b> · Pago: <b>pendiente</b>${o.giftCardCode?` · Gift Card <b>${esc(o.giftCardCode)}</b>`:""}</p>
+ <ol class="co-next"><li>Revisamos disponibilidad, medidas y plazo.</li><li>Te escribimos por WhatsApp para confirmar${o.totalCents==null?" el importe final":""} y la forma de pago.</li><li>Coordinamos ${o.delivery==="envio"?"el envío":"la entrega"}.</li></ol>
  ${pay}<a class="btn ${pay?"btn-ghost":"btn-solid"}" href="${waLink(msg)}" target="_top" rel="noopener">Enviar resumen por WhatsApp</a><a class="btn btn-ghost" href="${esc(st)}" target="_blank" rel="noopener">Ver el estado de mi pedido</a>
  <p class="co-note">Guardá el enlace de estado: te sirve para seguir tu pedido.</p>`}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-buy]");if(b){e.preventDefault();const p=byId(b.dataset.buy);if(!p)return;const v=+(b.dataset.v||0);if(pdOv.classList.contains("open"))closeProduct();startCheckout("mp",[{id:p.id,v,qty:1}]);const r=$('#stepForm [value="retiro"]');if(r)r.checked=true;$("#coShip").hidden=true;return}
@@ -1516,7 +1670,7 @@ $("#tReset").onclick=()=>{S.exp=100;defaultPlacement();draw();hideResult()};
 const samplePromise=cap("sample");
 function heuristic(){const p=curP();if(p.type==="table"){S.x=.7;S.y=.66;S.h=p.h}else{S.x=.5;S.y=.04;S.h=p.h}sync();draw()}
 $("#aiSuggest").onclick=async()=>{if(!S.room)await useSample();const btn=$("#aiSuggest"),out=$("#aiOut");const sample=await samplePromise;
- if(!sample){heuristic();out.textContent="Ubicamos la pieza en una posición típica para su tipo; ajustala a mano.";return}
+ if(!sample){heuristic();out.textContent="Ubicamos el producto en una posición típica para su tipo; ajustalo a mano.";return}
  let lim=null;try{lim=await sample.limits()}catch(e){}
  if(!lim||!lim.images){heuristic();out.textContent="El análisis de imágenes no está disponible en esta vista. Usamos una ubicación típica; ajustala a mano.";return}
  btn.disabled=true;out.textContent="Analizando tu espacio…";
@@ -1533,7 +1687,7 @@ Devolvé SOLO un objeto JSON: {"x":número 0-1,"y":número 0-1,"height":número 
   if(r&&isFinite(r.x)&&isFinite(r.y)){const to={x:num(r.x,.02,.98),y:num(r.y,0,1),h:isFinite(r.height)?num(r.height,.06,.8):S.h};
    if(anim)gsap.to(S,{...to,duration:1.2,ease:"expo.inOut",onUpdate:()=>{sync();draw()}});else{Object.assign(S,to);sync();draw()}
    setProg(3);out.textContent=`“${String(r.reason||"Ubicación sugerida.").slice(0,240)}”`;track("studio_ai_suggest")}else throw{code:"invalid_json"}
- }catch(e){const m={not_granted:"No se habilitó el uso de Claude en esta vista. Podés ubicar la pieza a mano.",rate_limited:"Hubo muchas consultas seguidas. Probá de nuevo en un rato.",image_rejected:"La IA no pudo leer esta foto. Probá con otra imagen.",refused:"La IA no pudo analizar esta foto. Probá con otra imagen."};out.textContent=m[e&&e.code]||"No pudimos obtener una sugerencia esta vez. Probá de nuevo o ubicá la pieza a mano."}
+ }catch(e){const m={not_granted:"No se habilitó el uso de Claude en esta vista. Podés ubicar el producto a mano.",rate_limited:"Hubo muchas consultas seguidas. Probá de nuevo en un rato.",image_rejected:"La IA no pudo leer esta foto. Probá con otra imagen.",refused:"La IA no pudo analizar esta foto. Probá con otra imagen."};out.textContent=m[e&&e.code]||"No pudimos obtener una sugerencia esta vez. Probá de nuevo o ubicá el producto a mano."}
  finally{btn.disabled=false}};
 
 const genMsgs=["Estamos imaginando tu espacio…","Una nueva perspectiva de la luz…","Tu ambiente está por transformarse."];
@@ -1546,7 +1700,7 @@ async function renderEngine(){if(!AI_RENDER_ENDPOINT)return null;const fd=new Fo
 $("#revealBtn").onclick=async()=>{if(!S.room)await useSample();const gen=$("#gen"),msg=$("#genMsg");gen.hidden=false;setProg(4);let i=0;msg.textContent=genMsgs[0];const dur=reduce?.4:3.4;
  const iv=setInterval(()=>{i=(i+1)%genMsgs.length;if(anim)gsap.fromTo(msg,{opacity:0,y:12,filter:"blur(6px)"},{opacity:1,y:0,filter:"blur(0px)",duration:.7});msg.textContent=genMsgs[i]},dur*1000/3);
  if(anim){gsap.fromTo("#genBar",{scaleX:0},{scaleX:1,duration:dur,ease:"power2.inOut"});gsap.fromTo("#sweep",{"--sx":"0%"},{"--sx":"100%",duration:dur,ease:"power1.inOut"})}else $("#genBar").style.transform="scaleX(1)";
- await composite();let label="Visualización orientativa · composición con la foto real de la pieza";
+ await composite();let label="Visualización orientativa · composición con la foto real del producto";
  try{const ai=await renderEngine();if(ai){resBlob=ai;URL.revokeObjectURL(resURL);resURL=URL.createObjectURL(ai);label="Visualización generada con IA · orientativa"}}catch(e){label="El motor de IA no respondió. Te mostramos la composición orientativa."}
  await new Promise(r=>setTimeout(r,dur*1000));clearInterval(iv);gen.hidden=true;
  $("#afterImg").src=resURL;$("#beforeImg").src=befURL;$("#resLabel").textContent=label;$("#resEyebrow").textContent=`${curP().name}${hasVar(curP())?" · "+curV().name:""}`;updWa();
@@ -1578,34 +1732,34 @@ function answer(t){addMsg(esc(t),"user");A[Q[qi].k]=t;qi++;if(qi<Q.length)ask();
 const catTxt=()=>P.map(p=>`- id:${p.id} | ${p.name} | ${p.catLabel} | ${p.desc}${hasVar(p)?" | variantes: "+p.variants.map(v=>v.name).join(", "):""}`).join("\n");
 function ruleRecs(){const r=[],a=A;if(a.funcion?.startsWith("Para mesa")||a.ambiente==="Escritorio")r.push({id:"runa",reason:"Un velador de mesa da luz cercana y cálida para leer o trabajar."});if(a.techo==="Más de 2,8 m")r.push({id:"bali",reason:"Su forma alta y vertical aprovecha la altura del techo."});if(a.techo==="Menos de 2,5 m")r.push({id:"widya",reason:"Su perfil bajo cuida la circulación en techos bajos."});if(/Living|Comedor/.test(a.ambiente||""))r.push({id:"rinna",reason:"Difumina la luz hacia todo el ambiente, ideal sobre una mesa o en el centro del living."});if(a.ambiente==="Dormitorio")r.push({id:"danna",reason:"Su tejido envolvente suma textura y una luz suave para el descanso."});if(a.estilo==="Minimalista")r.push({id:"plegora",reason:"Sus pliegues geométricos suman diseño sin recargar."});if(a.funcion==="Principal"&&/Más de 35|20 a 35/.test(a.metros||""))r.push({id:"undha",reason:"Los dos tambores reparten la luz en capas, buena opción como luz principal en ambientes amplios."});
  const FB={danna:"Su tejido envolvente suma textura y proyecta una trama suave sobre el techo.",rinna:"Su forma ovalada difumina la luz de manera pareja en todo el ambiente.",undha:"Los dos tambores reparten la luz en capas y le dan presencia al centro del espacio.",runa:"Un velador cálido para sumar un segundo punto de luz, cerca de donde leés o descansás."};["danna","rinna","undha","runa"].forEach(id=>r.push({id,reason:FB[id]}));const s=new Set();return r.filter(x=>byId(x.id)&&!s.has(x.id)&&s.add(x.id)).slice(0,3)}
-function showRecs(recs,intro){addMsg(esc(intro));const d=addMsg(`<div class="recs">${recs.map(r=>{const p=byId(r.id);return `<div class="rec"><div class="rph"><img src="${p.variants[0].cut}" alt="${esc(p.name)}"></div><div><h4>${esc(p.name)}</h4><p>${esc(r.reason)}</p><div class="links"><button class="link" data-open="${p.id}">Ver pieza</button><button class="link" data-try="${p.id}">Ver en mi casa</button><button class="link" data-add="${p.id}">Agregar</button></div></div></div>`}).join("")}</div>`,"bot");d.style.maxWidth="100%";
+function showRecs(recs,intro){addMsg(esc(intro));const d=addMsg(`<div class="recs">${recs.map(r=>{const p=byId(r.id);return `<div class="rec"><div class="rph"><img src="${p.variants[0].cut}" alt="${esc(p.name)}"></div><div><h4>${esc(p.name)}</h4><p>${esc(r.reason)}</p><div class="links"><button class="link" data-open="${p.id}">Ver producto</button><button class="link" data-try="${p.id}">Ver en mi casa</button><button class="link" data-add="${p.id}">Agregar</button></div></div></div>`}).join("")}</div>`,"bot");d.style.maxWidth="100%";
  if(anim)gsap.from($$(".rec",d),{y:24,opacity:0,stagger:.12,duration:.9,ease:"expo.out"});
  $$("[data-add]",d).forEach(b=>b.onclick=()=>addToCart(b.dataset.add,0,b.closest(".rec").querySelector("img")));
  const sum=Q.map(q=>`${q.k}: ${A[q.k]}`).join(", ");addMsg(`¿Querés seguir con una persona? <a href="${waLink(`Hola Nelumbo, usé el Concierge de la web. Mi espacio: ${sum}. Me recomendaron ${recs.map(r=>byId(r.id).name).join(", ")}. ¿Me asesoran?`)}" target="_top" rel="noopener">Hablar con el equipo por WhatsApp</a>. También podés escribirme abajo.`);track("concierge_recommend",{items:recs.map(r=>r.id).join(",")})}
 async function recommend(){const t=think();const sample=await samplePromise;
- if(sample){try{const prompt=`Sos el Concierge de iluminación de Nelumbo Deco, una marca de lámparas hechas a pedido. Recomendá entre 1 y 3 piezas SOLO de este catálogo (no inventes productos, precios, materiales ni medidas):
+ if(sample){try{const prompt=`Sos el Concierge de iluminación de Nelumbo Deco, una marca de lámparas hechas a pedido. Recomendá entre 1 y 3 productos SOLO de este catálogo (no inventes productos, precios, materiales ni medidas):
 ${catTxt()}
 
 Respuestas del cliente:
 ${Q.map(q=>`- ${q.q} → ${A[q.k]}`).join("\n")}
 
-Devolvé SOLO JSON: {"intro":"una oración cálida en español rioplatense","recs":[{"id":"id del catálogo","reason":"por qué encaja, 1 oración concreta basada en la forma visible de la pieza y el espacio"}]}`;
+Devolvé SOLO JSON: {"intro":"una oración cálida en español rioplatense","recs":[{"id":"id del catálogo","reason":"por qué encaja, 1 oración concreta basada en la forma visible del producto y el espacio"}]}`;
   const r=await sample.json(prompt,{modelTier:"quick"});const ok=(r&&Array.isArray(r.recs))?r.recs.filter(x=>byId(String(x.id))).slice(0,3).map(x=>({id:String(x.id),reason:String(x.reason||"").slice(0,220)})):[];
-  if(ok.length){t.remove();showRecs(ok,String(r.intro||"Estas piezas encajan con tu espacio:").slice(0,200));return}}catch(e){if(e&&["not_granted","sampling_disabled"].includes(e.code))$("#ccMode").textContent="Asesor guiado"}}
+  if(ok.length){t.remove();showRecs(ok,String(r.intro||"Estos productos encajan con tu espacio:").slice(0,200));return}}catch(e){if(e&&["not_granted","sampling_disabled"].includes(e.code))$("#ccMode").textContent="Asesor guiado"}}
  else $("#ccMode").textContent="Asesor guiado";
- setTimeout(()=>{t.remove();showRecs(ruleRecs(),"Según lo que me contaste, estas piezas encajan con tu espacio:")},anim?700:0)}
+ setTimeout(()=>{t.remove();showRecs(ruleRecs(),"Según lo que me contaste, estos productos encajan con tu espacio:")},anim?700:0)}
 $("#chatForm").onsubmit=async e=>{e.preventDefault();const inp=$("#chatIn"),t=inp.value.trim();if(!t||busy)return;inp.value="";addMsg(esc(t),"user");const sample=await samplePromise;
  if(!sample){addMsg(`Para esa consulta te conviene hablar con el equipo: <a href="${waLink("Hola Nelumbo, tengo una consulta: "+t)}" target="_top" rel="noopener">escribir por WhatsApp</a>.`);return}
  busy=true;const th=think();let b=null;
- const rules=`Sos el Concierge de iluminación de Nelumbo Deco. Respondé en español rioplatense, breve (máx. 3 oraciones), cálido y concreto. Solo podés recomendar piezas de este catálogo:
+ const rules=`Sos el Concierge de iluminación de Nelumbo Deco. Respondé en español rioplatense, breve (máx. 3 oraciones), cálido y concreto. Solo podés recomendar productos de este catálogo:
 ${catTxt()}
-Datos firmes: cada pieza se hace a pedido; se eligen medida, color y material; la lista de precios se pide por WhatsApp; la línea 3D sin stock demora 7 a 10 días; tejido manual unos 10 días según demanda; modelos de 50 a 80 cm a pedido. No inventes precios, medidas, materiales, plazos ni stock: si te preguntan eso, decí que lo confirma el equipo por WhatsApp.
+Datos firmes: cada producto se hace a pedido; se eligen medida, color y material; la lista de precios se pide por WhatsApp; la línea 3D sin stock demora 7 a 10 días; tejido manual unos 10 días según demanda; modelos de 50 a 80 cm a pedido. No inventes precios, medidas, materiales, plazos ni stock: si te preguntan eso, decí que lo confirma el equipo por WhatsApp.
 Contexto del cliente: ${Q.filter(q=>A[q.k]).map(q=>`${q.k}=${A[q.k]}`).join(", ")||"sin datos aún"}.`;
  turns.push({role:"user",content:t});turns=turns.slice(-8);
  try{const{text}=await sample([{role:"user",content:rules},{role:"assistant",content:"Entendido."},...turns],{cache:false,modelTier:"quick",onText:({text})=>{if(!b){th.remove();b=addMsg("")}b.textContent=text;log.scrollTop=log.scrollHeight}});turns.push({role:"assistant",content:text});if(!b){th.remove();b=addMsg("")}b.textContent=text}
  catch(err){th.remove();if(!b)b=addMsg("");b.innerHTML=err&&err.text?esc(err.text):`No pude responder ahora. <a href="${waLink("Hola Nelumbo, tengo una consulta: "+t)}" target="_top" rel="noopener">Escribile al equipo por WhatsApp</a>.`;turns.pop()}
  finally{busy=false}};
-function startCC(){log.innerHTML="";A={};qi=0;turns=[];addMsg("Hola. Soy el Concierge de Nelumbo. Te hago unas preguntas rápidas y te recomiendo piezas para tu espacio.");ask()}
+function startCC(){log.innerHTML="";A={};qi=0;turns=[];addMsg("Hola. Soy el Concierge de Nelumbo. Te hago unas preguntas rápidas y te recomiendo productos para tu espacio.");ask()}
 $("#ccRestart").onclick=startCC;
 if(anim){ScrollTrigger.create({trigger:".chat",start:"top 80%",once:true,onEnter:startCC})}else startCC();
 

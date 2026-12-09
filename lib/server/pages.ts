@@ -14,11 +14,20 @@ function getEmptyHtml() {
 
 /* ───────── Tienda ───────── */
 
-export function renderStore(products: unknown[], opts: { preview?: boolean; focus?: string } = {}) {
+export function renderStore(
+  products: unknown[],
+  opts: { preview?: boolean; focus?: string; categories?: unknown[]; giftCards?: unknown } = {},
+) {
   if (!products.length && !opts.preview) return html(getEmptyHtml());
   const data = JSON.stringify(products).replace(/</g, "\\u003c");
+  const cats = JSON.stringify(opts.categories || []).replace(/</g, "\\u003c");
+  const gcs = JSON.stringify(opts.giftCards || { allowCustom: true, minCustomCents: 500000, items: [] }).replace(/</g, "\\u003c");
   const cfg = JSON.stringify({ preview: !!opts.preview, focus: opts.focus || "", wa: storeWhatsapp() }).replace(/</g, "\\u003c");
-  let body = getStoreHtml().replace("__CATALOG__", data).replace("__ND_CONFIG__", cfg);
+  let body = getStoreHtml()
+    .replace("__CATALOG__", data)
+    .replace("__CATEGORIES__", cats)
+    .replace("__GIFT_CARDS__", gcs)
+    .replace("__ND_CONFIG__", cfg);
   if (opts.preview) {
     body = body.replace(
       "<body>",
@@ -126,6 +135,7 @@ export function orderStatusPage(v: any | null) {
   <div class="card"><table><tbody>${rows}
    <tr><td>Subtotal</td><td class="r">${fmt(v.subtotalCents)}</td></tr>
    <tr><td>${v.delivery === "envio" ? "Envío" + (v.city ? " a " + e(v.city) : "") : "Retiro"}</td><td class="r">${v.delivery === "retiro" && v.shippingCents === 0 ? "Sin cargo" : fmt(v.shippingCents)}</td></tr>
+   ${v.giftCardCode ? `<tr><td>Gift Card (${e(v.giftCardCode)})</td><td class="r">${v.giftCardDiscountCents ? "− " + fmt(v.giftCardDiscountCents) : "A aplicar"}</td></tr>` : ""}
    <tr><th>Total</th><th class="r">${v.totalCents === null ? "A confirmar" : fmt(v.totalCents)}</th></tr></tbody></table>
    ${v.totalCents === null ? `<p class="small">Hay importes a confirmar. El total final te lo pasamos por WhatsApp antes de cobrar.</p>` : ""}
   </div>${pay}<a class="btn ${pay ? "ghost" : ""}" href="${wa}" rel="noopener">Escribir por WhatsApp</a>

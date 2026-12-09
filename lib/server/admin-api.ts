@@ -1,7 +1,9 @@
 import { changePassword, createToken, normalizeEmail, requireAdmin } from "./auth";
 import { adminProducts, productAction, saveProduct } from "./catalog";
+import { adminCategories, createCategory, deleteCategory, moveCategory, reassignProducts, updateCategory } from "./categories";
 import { HttpError, audit, cleanText, db, handle, isMaintenanceMode, json, nowIso, readJson, requestOrigin, setMaintenanceMode, setting, storeWhatsapp } from "./core";
 import { exportCsv } from "./csv";
+import { adminGiftCards, createGiftCardCode, giftCardAction, giftCardCodeAction, saveGiftCard, setCustomGiftCardEnabled } from "./gift-cards";
 import { uploadImage } from "./media";
 import { createManualOrder, customerDetail, listCustomers, listOrders, orderAction, orderDetail, updateCustomer } from "./orders";
 import { stats } from "./stats";
@@ -48,6 +50,86 @@ export function adminApi(req: Request, segments: string[]) {
         const body = await readJson(req);
         await productAction(actor, b, String(body.action), body);
         return json({ ok: true });
+      }
+    }
+
+    /* Categorías y subcategorías */
+    if (a === "categories") {
+      if (!b && m === "GET") return json(await adminCategories());
+      if (!b && m === "POST") {
+        const body = await readJson(req);
+        const newId = await createCategory(actor, body);
+        return json({ id: newId, ...(await adminCategories()) }, 201);
+      }
+      if (b === "reassign" && m === "POST") {
+        const body = await readJson(req);
+        const count = await reassignProducts(
+          actor,
+          Array.isArray(body.productIds) ? (body.productIds as string[]) : [],
+          String(body.cat || ""),
+          String(body.subcat || ""),
+        );
+        return json({ ok: true, count });
+      }
+      if (b && !c && m === "PUT") {
+        const body = await readJson(req);
+        await updateCategory(actor, b, body);
+        return json({ ok: true, ...(await adminCategories()) });
+      }
+      if (b && !c && m === "DELETE") {
+        await deleteCategory(actor, b);
+        return json({ ok: true, ...(await adminCategories()) });
+      }
+      if (b && c === "action" && m === "POST") {
+        const body = await readJson(req);
+        if (body.action === "move") {
+          await moveCategory(actor, b, String(body.direction || "down"));
+        } else if (body.action === "delete") {
+          await deleteCategory(actor, b, {
+            cat: body.reassignCat ? String(body.reassignCat) : undefined,
+            subcat: body.reassignSubcat ? String(body.reassignSubcat) : undefined,
+          });
+        } else {
+          throw new HttpError(400, "Acción desconocida.");
+        }
+        return json({ ok: true, ...(await adminCategories()) });
+      }
+    }
+
+    /* Gift Cards */
+    if (a === "gift-cards") {
+      if (!b && m === "GET") return json(await adminGiftCards());
+      if (!b && m === "POST") {
+        const body = await readJson(req);
+        const newId = await saveGiftCard(actor, null, body);
+        return json({ id: newId, ...(await adminGiftCards()) }, 201);
+      }
+      if (b === "custom" && m === "POST") {
+        const body = await readJson(req);
+        const allowCustom = await setCustomGiftCardEnabled(actor, body.enabled === true);
+        return json({ ok: true, allowCustom });
+      }
+      if (b === "codes") {
+        if (!c && m === "POST") {
+          const body = await readJson(req);
+          const created = await createGiftCardCode(actor, body);
+          return json({ code: created, ...(await adminGiftCards()) }, 201);
+        }
+        if (c && segments[3] === "action" && m === "POST") {
+          const body = await readJson(req);
+          await giftCardCodeAction(actor, Number(c), String(body.action || ""), body);
+          return json({ ok: true, ...(await adminGiftCards()) });
+        }
+      }
+      if (b && !c && m === "PUT") {
+        const body = await readJson(req);
+        await saveGiftCard(actor, b, body);
+        return json({ ok: true, ...(await adminGiftCards()) });
+      }
+      if (b && c === "action" && m === "POST") {
+        const body = await readJson(req);
+        await giftCardAction(actor, b, String(body.action || ""), body);
+        return json({ ok: true, ...(await adminGiftCards()) });
       }
     }
 

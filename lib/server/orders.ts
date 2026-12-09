@@ -1,6 +1,7 @@
 import { CATEGORIES, MAX_PRICE_CENTS, classifyPaymentUrl, sellableProducts, variantPriceCents } from "./catalog";
 import { HttpError, arDate, arDayStartUtc, addDays, audit, cleanText, db, nowIso, randomToken } from "./core";
 import { normalizeEmail } from "./auth";
+import { MIN_CUSTOM_GC_CENTS, isCustomGiftCardEnabled, normalizeGiftCode, validateGiftCardCode } from "./gift-cards";
 
 export const STATUSES = ["pendiente", "verificado", "entregado"] as const;
 export const PAYMENT_STATUSES = ["pendiente", "pagado", "reembolsado", "parcialmente_reembolsado"] as const;
@@ -89,10 +90,12 @@ async function insertOrder(opts: {
   key: string; customerId: number; source: string; name: string; phone: string; email: string;
   delivery: "retiro" | "envio"; address: string; city: string; notes: string; internalNotes: string;
   items: ItemInput[]; shippingCents: number | null; actor: string; createdBy: string | null; createdAt?: string;
+  giftCardCode?: string | null; giftCardDiscountCents?: number; paymentLink?: string | null; paymentLinkKind?: string | null;
 }) {
   const subtotal = opts.items.some((i) => i.unitCents === null) ? null : opts.items.reduce((n, i) => n + (i.unitCents as number) * i.qty, 0);
   const shipping = opts.delivery === "retiro" ? (opts.shippingCents ?? 0) : opts.shippingCents;
-  const total = subtotal !== null && shipping !== null ? subtotal + shipping : null;
+  const gcDiscount = Math.max(0, opts.giftCardDiscountCents || 0);
+  const total = subtotal !== null && shipping !== null ? Math.max(0, subtotal + shipping - gcDiscount) : null;
   const now = nowIso();
   const createdAt = opts.createdAt || now;
   const token = randomToken(24);
@@ -100,12 +103,14 @@ async function insertOrder(opts: {
   const stmts = [
     D.prepare(
       `INSERT INTO shop_orders (idempotency_key, access_token, customer_id, source, status, payment_status, customer_name, customer_phone, customer_email,
-         delivery_method, address, city, customer_notes, internal_notes, currency, subtotal_cents, shipping_cents, total_cents, created_at, updated_at, created_by)
-       VALUES (?,?,?,?, 'pendiente', 'pendiente', ?,?,?,?,?,?,?,?, 'ARS', ?,?,?,?,?,?)
+         delivery_method, address, city, customer_notes, internal_notes, currency, subtotal_cents, shipping_cents, total_cents,
+         gift_card_code, gift_card_discount_cents, payment_link, payment_link_kind, created_at, updated_at, created_by)
+       VALUES (?,?,?,?, 'pendiente', 'pendiente', ?,?,?,?,?,?,?,?, 'ARS', ?,?,?,?,?,?,?,?,?,?)
        ON CONFLICT(idempotency_key) DO NOTHING`,
     ).bind(
       opts.key, token, opts.customerId, opts.source, opts.name, opts.phone || null, opts.email || null, opts.delivery,
-      opts.address || null, opts.city || null, opts.notes || null, opts.internalNotes, subtotal, shipping, total, createdAt, now, opts.createdBy,
+      opts.address || null, opts.city || null, opts.notes || null, opts.internalNotes, subtotal, shipping, total,
+      opts.giftCardCode || null, gcDiscount, opts.paymentLink || null, opts.paymentLinkKind || null, createdAt, now, opts.createdBy,
     ),
     // Las inserciones siguientes solo aplican si el pedido se acaba de crear (number todavía NULL dentro de esta transacción).
     ...opts.items.map((i) =>
@@ -114,10 +119,22 @@ async function insertOrder(opts: {
          SELECT id, ?,?,?,?,?,?,?, 'ARS' FROM shop_orders WHERE idempotency_key = ? AND number IS NULL`,
       ).bind(i.productId, i.productName, i.variantName, i.variantDetails, i.qty, i.unitCents, i.unitCents === null ? null : i.unitCents * i.qty, opts.key),
     ),
+    ...(opts.giftCardCode && gcDiscount > 0
+      ? [
+          D.prepare(
+            `UPDATE shop_gift_card_codes
+             SET remaining_cents = GREATEST(0, remaining_cents - ?),
+                 status = CASE WHEN remaining_cents - ? <= 0 THEN 'usada' ELSE 'activa' END,
+                 updated_at = ?
+             WHERE code = ? AND status = 'activa' AND remaining_cents >= ?
+               AND EXISTS (SELECT 1 FROM shop_orders WHERE idempotency_key = ? AND number IS NULL)`,
+          ).bind(gcDiscount, gcDiscount, now, opts.giftCardCode, gcDiscount, opts.key),
+        ]
+      : []),
     D.prepare(
       `INSERT INTO shop_order_events (order_id, at, actor, type, to_value, reason)
        SELECT id, ?, ?, 'creado', 'pendiente', ? FROM shop_orders WHERE idempotency_key = ? AND number IS NULL`,
-    ).bind(now, opts.actor, `Origen: ${opts.source}`, opts.key),
+    ).bind(now, opts.actor, `Origen: ${opts.source}${opts.giftCardCode ? ` · Gift Card ${opts.giftCardCode}` : ""}`, opts.key),
     D.prepare(`UPDATE shop_orders SET number = 'ND-' || lpad(id::text, 5, '0') WHERE idempotency_key = ? AND number IS NULL`).bind(opts.key),
   ];
   const res = await D.batch(stmts);
@@ -162,18 +179,62 @@ export async function createWebOrder(body: Record<string, any>) {
   const itemsRaw = Array.isArray(body.items) ? body.items : [];
   if (!itemsRaw.length) throw new HttpError(400, "Tu selección está vacía.");
   if (itemsRaw.length > 30) throw new HttpError(400, "Demasiados productos en un solo pedido. Escribinos por WhatsApp.");
-  const products = await sellableProducts(itemsRaw.map((i: any) => String(i?.id ?? "")));
+
+  const prodIds = itemsRaw.filter((i: any) => i?.kind !== "gift_card").map((i: any) => String(i?.id ?? ""));
+  const gcIds = itemsRaw.filter((i: any) => i?.kind === "gift_card" && i?.giftCardId).map((i: any) => String(i.giftCardId));
+  const products = await sellableProducts(prodIds);
+  const gcMap = new Map<string, { id: string; title: string; amount_cents: number; payment_url: string }>();
+  if (gcIds.length) {
+    const uniqGc = [...new Set(gcIds)].slice(0, 30);
+    const { results } = await db()
+      .prepare(`SELECT id, title, amount_cents, payment_url FROM shop_gift_cards WHERE active = 1 AND id IN (${uniqGc.map(() => "?").join(",")})`)
+      .bind(...uniqGc)
+      .all<{ id: string; title: string; amount_cents: number; payment_url: string }>();
+    for (const r of results) gcMap.set(r.id, r);
+  }
+  const allowCustomGc = itemsRaw.some((i: any) => i?.kind === "gift_card" && !i?.giftCardId) ? await isCustomGiftCardEnabled() : false;
+
   const seen = body.seen && typeof body.seen === "object" ? body.seen : {};
   const changed: string[] = [];
   const merged = new Map<string, ItemInput>();
-  for (const raw of itemsRaw) {
+  let singleGcPayUrl: { url: string; kind: string } | null = null;
+
+  for (let idx = 0; idx < itemsRaw.length; idx++) {
+    const raw = itemsRaw[idx];
+    const qty = Number(raw?.qty);
+    if (!Number.isInteger(qty) || qty < 1 || qty > 99) throw new HttpError(400, "Revisá las cantidades (de 1 a 99).");
+
+    if (raw?.kind === "gift_card") {
+      const recipient = cleanText(raw.recipient, 100);
+      const message = cleanText(raw.message, 300);
+      const details = [recipient && `Para: ${recipient}`, message && `Mensaje: ${message}`].filter(Boolean).join(" · ");
+      if (raw.giftCardId) {
+        const gc = gcMap.get(String(raw.giftCardId));
+        if (!gc) throw new HttpError(409, "Una de las Gift Cards elegidas ya no está disponible.", { refresh: true });
+        if (itemsRaw.length === 1 && qty === 1 && gc.payment_url) {
+          try { singleGcPayUrl = classifyPaymentUrl(gc.payment_url); } catch { singleGcPayUrl = null; }
+        }
+        const mk = `gc:${gc.id}:${recipient}:${message}`;
+        const prev = merged.get(mk);
+        if (prev) prev.qty = Math.min(99, prev.qty + qty);
+        else merged.set(mk, { productId: null, productName: gc.title, variantName: "Gift Card digital", variantDetails: details, qty, unitCents: gc.amount_cents });
+      } else {
+        if (!allowCustomGc) throw new HttpError(400, "Las Gift Cards de monto libre no están habilitadas en este momento.");
+        const amt = Number(raw.customAmountCents);
+        if (!Number.isSafeInteger(amt) || amt < MIN_CUSTOM_GC_CENTS || amt > MAX_PRICE_CENTS) {
+          throw new HttpError(400, `El monto de la Gift Card debe ser al menos ${money(MIN_CUSTOM_GC_CENTS)}.`);
+        }
+        const mk = `gc:custom:${amt}:${idx}`;
+        merged.set(mk, { productId: null, productName: `Gift Card ${money(amt)}`, variantName: "Gift Card monto libre", variantDetails: details, qty, unitCents: amt });
+      }
+      continue;
+    }
+
     const p = products.get(String(raw?.id ?? ""));
     const vIndex = Number(raw?.v);
-    const qty = Number(raw?.qty);
     if (!p || !Number.isInteger(vIndex) || !p.variants[vIndex]) {
       throw new HttpError(409, "Uno de los productos ya no está disponible. Revisá tu selección.", { refresh: true });
     }
-    if (!Number.isInteger(qty) || qty < 1 || qty > 99) throw new HttpError(400, "Revisá las cantidades (de 1 a 99).");
     const v = p.variants[vIndex];
     const unit = variantPriceCents(p, v);
     const seenKey = `${raw.id}:${vIndex}`;
@@ -188,10 +249,39 @@ export async function createWebOrder(body: Record<string, any>) {
     throw new HttpError(409, `Cambió el precio de ${changed.join(", ")}. Revisá el resumen actualizado antes de confirmar.`, { refresh: true });
   }
 
+  const finalItems = [...merged.values()];
+  const onlyGiftCards = itemsRaw.every((i: any) => i?.kind === "gift_card");
+
+  // Canje opcional de código de Gift Card
+  let gcCode: string | null = null;
+  let gcDiscount = 0;
+  const rawCode = normalizeGiftCode(body.giftCardCode);
+  if (rawCode) {
+    if (onlyGiftCards) throw new HttpError(400, "No se puede usar una Gift Card para comprar otra Gift Card.");
+    const valid = await validateGiftCardCode(rawCode);
+    gcCode = valid.code;
+    const subtotal = finalItems.some((i) => i.unitCents === null) ? null : finalItems.reduce((n, i) => n + (i.unitCents as number) * i.qty, 0);
+    if (subtotal !== null) {
+      gcDiscount = Math.min(valid.remainingCents, subtotal);
+    }
+  }
+
   const customerId = await findOrCreateCustomer({ name: contact.name, phone: contact.phone, email: contact.email, marketing: body.marketing === true });
   await insertOrder({
-    key, customerId, source: "web", ...contact, internalNotes: "", items: [...merged.values()], shippingCents: null,
-    actor: WEB_ACTOR, createdBy: null,
+    key,
+    customerId,
+    source: "web",
+    ...contact,
+    delivery: onlyGiftCards ? "retiro" : contact.delivery,
+    internalNotes: gcCode && gcDiscount === 0 ? `Cliente presentó Gift Card ${gcCode} (aplicar saldo cuando se defina el precio final).` : "",
+    items: finalItems,
+    shippingCents: onlyGiftCards ? 0 : null,
+    actor: WEB_ACTOR,
+    createdBy: null,
+    giftCardCode: gcCode,
+    giftCardDiscountCents: gcDiscount,
+    paymentLink: !gcCode && singleGcPayUrl?.kind === "mercadopago" ? singleGcPayUrl.url : null,
+    paymentLinkKind: !gcCode && singleGcPayUrl?.kind === "mercadopago" ? singleGcPayUrl.kind : null,
   });
   return publicOrderSummary(key);
 }
@@ -215,7 +305,7 @@ async function publicOrderView(o: Record<string, any>) {
   let directPayment: { url: string; kind: string } | null = null;
   if (o.payment_link) {
     directPayment = { url: o.payment_link, kind: o.payment_link_kind };
-  } else if (!o.cancelled_at && o.payment_status === "pendiente" && items.results.length === 1) {
+  } else if (!o.cancelled_at && !o.gift_card_code && o.payment_status === "pendiente" && items.results.length === 1) {
     // Un enlace fijo por producto solo se ofrece si el pedido es exactamente 1 unidad de ese producto, con precio publicado.
     const it = items.results[0] as any;
     if (it.qty === 1 && it.unit_price_cents !== null && o.delivery_method === "retiro") {
@@ -240,6 +330,8 @@ async function publicOrderView(o: Record<string, any>) {
     items: items.results,
     subtotalCents: o.subtotal_cents,
     shippingCents: o.shipping_cents,
+    giftCardCode: o.gift_card_code || null,
+    giftCardDiscountCents: o.gift_card_discount_cents || 0,
     totalCents: o.total_cents,
     paidCents: o.paid_cents - o.refunded_cents,
     directPayment,
@@ -316,7 +408,7 @@ export async function recalc(orderId: number) {
     ).bind(orderId),
     D.prepare(
       `UPDATE shop_orders SET
-         total_cents = CASE WHEN subtotal_cents IS NULL OR shipping_cents IS NULL THEN NULL ELSE subtotal_cents + shipping_cents END,
+         total_cents = CASE WHEN subtotal_cents IS NULL OR shipping_cents IS NULL THEN NULL ELSE GREATEST(0, subtotal_cents + shipping_cents - COALESCE(gift_card_discount_cents, 0)) END,
          payment_status = CASE
            WHEN paid_cents = 0 THEN 'pendiente'
            WHEN refunded_cents = 0 THEN 'pagado'

@@ -6,3 +6,4 @@ const run = async (req: Request, ctx: Ctx) => adminApi(req, (await ctx.params).p
 export const GET = run;
 export const POST = run;
 export const PUT = run;
+export const DELETE = run;
