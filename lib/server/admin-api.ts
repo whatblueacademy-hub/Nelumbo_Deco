@@ -6,6 +6,7 @@ import { exportCsv } from "./csv";
 import { adminGiftCards, createGiftCardCode, giftCardAction, giftCardCodeAction, saveGiftCard, setCustomGiftCardEnabled } from "./gift-cards";
 import { uploadImage } from "./media";
 import { createManualOrder, customerDetail, listCustomers, listOrders, orderAction, orderDetail, updateCustomer } from "./orders";
+import { getPublicSiteConfig, savePricingConfig, saveSiteMediaConfig, saveStoreEmail } from "./site-config";
 import { stats } from "./stats";
 
 /** Router de /api/admin/*. Toda ruta exige sesión válida; las escrituras además validan el origen. */
@@ -19,7 +20,30 @@ export function adminApi(req: Request, segments: string[]) {
     const m = req.method;
     const id = b ? Number(b) : NaN;
 
-    if (a === "me" && m === "GET") return json({ admin, whatsapp: storeWhatsapp(), maintenance: await isMaintenanceMode() });
+    if (a === "me" && m === "GET") {
+      const [maintenance, siteConfig] = await Promise.all([isMaintenanceMode(), getPublicSiteConfig()]);
+      return json({ admin, whatsapp: storeWhatsapp(), email: siteConfig.email, pricing: siteConfig.pricing, siteMedia: siteConfig.siteMedia, maintenance });
+    }
+
+    /* Configuración global de la tienda (cuadro de precios, imágenes de secciones y email de contacto) */
+    if (a === "site-config") {
+      if (!b && m === "GET") return json(await getPublicSiteConfig());
+      if (b === "pricing" && m === "PUT") {
+        const body = await readJson(req);
+        const pricing = await savePricingConfig(actor, body);
+        return json({ ok: true, pricing });
+      }
+      if (b === "media" && m === "PUT") {
+        const body = await readJson(req, 128 * 1024);
+        const siteMedia = await saveSiteMediaConfig(actor, body);
+        return json({ ok: true, siteMedia });
+      }
+      if (b === "contact" && m === "PUT") {
+        const body = await readJson(req);
+        const email = await saveStoreEmail(actor, body.email);
+        return json({ ok: true, email });
+      }
+    }
 
     if (a === "maintenance" && m === "POST") {
       const body = await readJson(req);

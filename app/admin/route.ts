@@ -8,6 +8,7 @@ export const dynamic = "force-dynamic";
 
 let cachedShell: string | null = null;
 function getShell() {
+  if (process.env.NODE_ENV === "development") return readFileSync(path.join(process.cwd(), "lib", "ui", "admin.html"), "utf8");
   return (cachedShell ??= readFileSync(path.join(process.cwd(), "lib", "ui", "admin.html"), "utf8"));
 }
 

@@ -141,6 +141,7 @@ export function setting(
     | "MAIL_FROM"
     | "RESEND_API_KEY"
     | "STORE_WHATSAPP"
+    | "STORE_EMAIL"
     | "NEXT_PUBLIC_SUPABASE_URL"
     | "SUPABASE_SERVICE_ROLE_KEY"
     | "SUPABASE_STORAGE_BUCKET",
@@ -151,6 +152,9 @@ export function setting(
 
 export const STORE_WHATSAPP_DEFAULT = "5491159826889";
 export const storeWhatsapp = () => setting("STORE_WHATSAPP").replace(/\D/g, "") || STORE_WHATSAPP_DEFAULT;
+
+export const STORE_EMAIL_DEFAULT = "nelumbodeco@gmail.com";
+export const storeEmailEnv = () => setting("STORE_EMAIL") || STORE_EMAIL_DEFAULT;
 
 /* ───────── HTTP ───────── */
 

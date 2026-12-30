@@ -1,5 +1,6 @@
 import { publicOrderByToken } from "@/lib/server/orders";
 import { orderStatusPage } from "@/lib/server/pages";
+import { getPublicSiteConfig } from "@/lib/server/site-config";
 
 export const dynamic = "force-dynamic";
 
@@ -7,5 +8,9 @@ export const dynamic = "force-dynamic";
 export async function GET(req: Request, { params }: { params: Promise<{ number: string }> }) {
   const { number } = await params;
   const token = new URL(req.url).searchParams.get("t") || "";
-  return orderStatusPage(await publicOrderByToken(number, token).catch(() => null));
+  const [order, siteConfig] = await Promise.all([
+    publicOrderByToken(number, token).catch(() => null),
+    getPublicSiteConfig(),
+  ]);
+  return orderStatusPage(order, siteConfig.email);
 }

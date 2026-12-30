@@ -6,6 +6,13 @@ const plain = (v: unknown, max: number) => cleanText(v, max).replace(/[<>]/g, ""
 
 /* ───────── Tipos ───────── */
 
+export type PhotoFocus = {
+  x: number;
+  y: number;
+  zoom: number;
+  fit: "auto" | "contain" | "cover";
+};
+
 export type Variant = {
   name: string; color: string; size: string; material: string;
   priceCents: number | null; photo: string; cut: string;
@@ -14,10 +21,11 @@ export type Variant = {
 export type ProductData = {
   name: string; short: string; desc: string;
   cat: string; subcat: string; line: "handmade" | "3d" | "other";
-  priceCents: number | null; showPrice: boolean;
+  priceCents: number | null; transferPriceCents?: number | null; showPrice: boolean;
   availability: "available" | "out_of_stock" | "on_order"; leadTime: string; largeModel: boolean;
   paymentUrl: string;
   photos: string[]; variants: Variant[];
+  photoFocus?: Record<string, PhotoFocus>;
   studio: { bulb: [number, number]; h: number; addCable: boolean; cable: number };
 };
 
@@ -119,6 +127,7 @@ export function validateProduct(raw: Record<string, any>, cats?: Map<string, Cat
 
   const line = raw.line === "3d" || raw.line === "handmade" ? raw.line : "other";
   const priceCents = cents(raw.priceCents, "Precio");
+  const transferPriceCents = cents(raw.transferPriceCents, "Precio de contado o transferencia");
   const showPrice = raw.showPrice === true;
   if (showPrice && priceCents === null) throw new HttpError(400, "Para mostrar el precio, cargalo. Si no, elegí “Consultar precio”.");
   const availability = ["available", "out_of_stock", "on_order"].includes(raw.availability) ? raw.availability : "on_order";
@@ -151,6 +160,27 @@ export function validateProduct(raw: Record<string, any>, cats?: Map<string, Cat
   const payment = classifyPaymentUrl(raw.paymentUrl);
   const bulb = Array.isArray(raw.studio?.bulb) ? raw.studio.bulb : [0.5, 0.55];
 
+  const validImageSet = new Set<string>(photos);
+  for (const v of variants) {
+    if (v.photo) validImageSet.add(v.photo);
+    if (v.cut) validImageSet.add(v.cut);
+  }
+  const photoFocus: Record<string, PhotoFocus> = {};
+  if (raw.photoFocus && typeof raw.photoFocus === "object") {
+    for (const [src, val] of Object.entries(raw.photoFocus as Record<string, unknown>)) {
+      if (!validImageSet.has(src) || !val || typeof val !== "object") continue;
+      const f = val as Record<string, unknown>;
+      const x = Math.round(num(f.x, 0, 100, 50) * 10) / 10;
+      const y = Math.round(num(f.y, 0, 100, 50) * 10) / 10;
+      const zoom = Math.round(num(f.zoom, 0.6, 2.5, 1) * 100) / 100;
+      const fit: "auto" | "contain" | "cover" =
+        f.fit === "cover" || f.fit === "contain" ? f.fit : "auto";
+      if (x !== 50 || y !== 50 || zoom !== 1 || fit !== "auto") {
+        photoFocus[src] = { x, y, zoom, fit };
+      }
+    }
+  }
+
   return {
     name,
     short: plain(raw.short, 40),
@@ -159,6 +189,7 @@ export function validateProduct(raw: Record<string, any>, cats?: Map<string, Cat
     subcat,
     line,
     priceCents,
+    ...(transferPriceCents !== null ? { transferPriceCents } : {}),
     showPrice,
     availability,
     leadTime: plain(raw.leadTime, 80),
@@ -166,6 +197,7 @@ export function validateProduct(raw: Record<string, any>, cats?: Map<string, Cat
     paymentUrl: payment?.url || "",
     photos,
     variants,
+    ...(Object.keys(photoFocus).length ? { photoFocus } : {}),
     studio: {
       bulb: [num(bulb[0], 0, 1, 0.5), num(bulb[1], 0, 1, 0.55)],
       h: num(raw.studio?.h, 0.05, 1, 0.3),
@@ -207,13 +239,18 @@ export function toPublic(id: string, p: ProductData, cats?: Map<string, Category
     type,
     line: p.line,
     price: p.showPrice && p.priceCents !== null ? p.priceCents / 100 : null,
+    transferPrice:
+      p.showPrice && p.transferPriceCents !== null && p.transferPriceCents !== undefined
+        ? p.transferPriceCents / 100
+        : null,
     photos: p.photos,
+    photoFocus: p.photoFocus || {},
     variants: p.variants.map((v) => {
       const pc = variantPriceCents(p, v);
       return {
         name: v.name, color: v.color, size: v.size, material: v.material,
         price: pc === null ? null : pc / 100,
-        photo: v.photo, cut: v.cut || v.photo,
+        photo: v.photo, cut: v.cut || v.photo, hasCut: !!v.cut,
       };
     }),
     availability: p.availability,

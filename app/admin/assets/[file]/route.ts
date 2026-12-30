@@ -13,10 +13,11 @@ export async function GET(_req: Request, { params }: { params: Promise<{ file: s
   const key = (await params).file;
   const spec = SPECS[key];
   if (!spec) return new Response("No encontrado", { status: 404 });
-  let content = cache.get(key);
+  const isDev = process.env.NODE_ENV === "development";
+  let content = isDev ? undefined : cache.get(key);
   if (content === undefined) {
     content = readFileSync(path.join(process.cwd(), "lib", "ui", spec[0]), "utf8");
-    cache.set(key, content);
+    if (!isDev) cache.set(key, content);
   }
   return new Response(content, {
     headers: { "Content-Type": spec[1], "Cache-Control": "no-cache", "X-Content-Type-Options": "nosniff" },
